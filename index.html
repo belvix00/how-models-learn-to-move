@@ -27,9 +27,12 @@ window.addEventListener('load', function () {
 <style>
 :root{--bg:#f8f4ec;--paper:#fffdf8;--ink:#1e1b18;--muted:#6e6258;--accent:#7c3f20;--accent2:#1f5f68;--line:#e5d9c8;--code:#f1eadf;--shadow:0 18px 50px rgba(50,35,20,.12)}
 *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:linear-gradient(120deg,#f8f4ec,#efe6d8);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.68;font-size:18px}
-.container{max-width:1040px;margin:0 auto;padding:36px 22px 80px}.book{background:var(--paper);box-shadow:var(--shadow);border:1px solid var(--line);padding:56px 70px;border-radius:18px}.title{text-align:center;border-bottom:2px solid var(--line);padding-bottom:28px;margin-bottom:28px}.kicker{font:700 13px/1.2 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--accent2)}h1{font-size:56px;line-height:1.02;margin:14px 0;color:#24160f} .subtitle{font-size:22px;color:var(--muted);max-width:780px;margin:0 auto}.meta{margin-top:22px;color:var(--muted);font-size:15px;font-family:system-ui,sans-serif}nav.toc{background:#fbf7ef;border:1px solid var(--line);border-radius:14px;padding:22px 28px;margin:28px 0 44px}nav.toc h2{margin-top:0;border:0;padding:0}nav.toc ol{columns:2;column-gap:44px;padding-left:24px}nav.toc li{break-inside:avoid;margin:4px 0}a{color:var(--accent2);text-decoration:none;border-bottom:1px solid rgba(31,95,104,.28)}a:hover{border-bottom-color:var(--accent2)}h2{font-size:34px;line-height:1.15;margin:58px 0 18px;padding-top:18px;border-top:1px solid var(--line);color:#2b1a12}h3{font-size:24px;color:var(--accent);margin-top:34px}p{margin:0 0 18px}pre{background:var(--code);border:1px solid #decfb9;border-left:5px solid var(--accent2);border-radius:10px;padding:16px 18px;overflow-x:auto;margin:22px 0;font-size:14.5px;line-height:1.45}code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.math-display{background:#fffaf2;border:1px solid #eadcc9;border-left:5px solid var(--accent);border-radius:12px;padding:18px 20px;margin:22px 0;overflow-x:auto;font-size:1.05em}.math-note{font:600 13px/1.2 system-ui,sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}.katex-display{margin:.35em 0}.math-inline{white-space:nowrap}.math-inline .katex{font-size:1em}.math-display .katex{font-size:1.03em}.math-display .small{margin-top:8px}.callout{background:#eef7f7;border:1px solid #cde4e2;border-left:5px solid var(--accent2);padding:16px 18px;border-radius:10px;margin:24px 0;font-family:system-ui,sans-serif;font-size:16px}ul,ol{padding-left:28px}.bibliography li{margin-bottom:10px}.diagram{display:block;margin:24px auto;max-width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff}.small{font-size:14px;color:var(--muted);font-family:system-ui,sans-serif}.footer{margin-top:50px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:14px;font-family:system-ui,sans-serif}@media(max-width:760px){body{font-size:17px}.container{padding:0}.book{border-radius:0;padding:34px 22px}h1{font-size:40px}nav.toc ol{columns:1}h2{font-size:28px}}@media print{body{background:white;font-size:12pt}.container{padding:0}.book{box-shadow:none;border:0;padding:0}nav.toc{break-after:page}h2{break-after:avoid}pre{white-space:pre-wrap}a{color:inherit;border:0}.chapter{break-inside:auto}}
+.container{max-width:1040px;margin:0 auto;padding:36px 22px 80px}.book{background:var(--paper);box-shadow:var(--shadow);border:1px solid var(--line);padding:56px 70px;border-radius:18px}.title{text-align:center;border-bottom:2px solid var(--line);padding-bottom:28px;margin-bottom:28px}.kicker{font:700 13px/1.2 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--accent2)}h1{font-size:56px;line-height:1.02;margin:14px 0;color:#24160f} .subtitle{font-size:22px;color:var(--muted);max-width:780px;margin:0 auto}.meta{margin-top:22px;color:var(--muted);font-size:15px;font-family:system-ui,sans-serif}nav.toc{background:#fbf7ef;border:1px solid var(--line);border-radius:14px;padding:22px 28px;margin:28px 0 44px}nav.toc h2{margin-top:0;border:0;padding:0}nav.toc ol{columns:2;column-gap:44px;padding-left:24px}nav.toc li{break-inside:avoid;margin:4px 0}a{color:var(--accent2);text-decoration:none;border-bottom:1px solid rgba(31,95,104,.28)}a:hover{border-bottom-color:var(--accent2)}h2{font-size:34px;line-height:1.15;margin:58px 0 18px;padding-top:18px;border-top:1px solid var(--line);color:#2b1a12}h3{font-size:24px;color:var(--accent);margin-top:34px}p{margin:0 0 18px}pre{background:var(--code);border:1px solid #decfb9;border-left:5px solid var(--accent2);border-radius:10px;padding:16px 18px;overflow-x:auto;margin:22px 0;font-size:14.5px;line-height:1.45}code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.math-display{background:#fffaf2;border:1px solid #eadcc9;border-left:5px solid var(--accent);border-radius:12px;padding:18px 20px;margin:22px 0;overflow-x:auto;font-size:1.05em}.math-note{font:600 13px/1.2 system-ui,sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}.katex-display{margin:.35em 0}.math-inline{white-space:nowrap;display:inline-block;vertical-align:baseline}.math-inline .katex{font-size:1em}.math-display .katex{font-size:1.03em}.math-display .small{margin-top:8px}.callout{background:#eef7f7;border:1px solid #cde4e2;border-left:5px solid var(--accent2);padding:16px 18px;border-radius:10px;margin:24px 0;font-family:system-ui,sans-serif;font-size:16px}ul,ol{padding-left:28px}.bibliography li{margin-bottom:10px}.diagram{display:block;margin:24px auto;max-width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff}.small{font-size:14px;color:var(--muted);font-family:system-ui,sans-serif}.footer{margin-top:50px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:14px;font-family:system-ui,sans-serif}@media(max-width:760px){body{font-size:17px}.container{padding:0}.book{border-radius:0;padding:34px 22px}h1{font-size:40px}nav.toc ol{columns:1}h2{font-size:28px}}@media print{body{background:white;font-size:12pt}.container{padding:0}.book{box-shadow:none;border:0;padding:0}nav.toc{break-after:page}h2{break-after:avoid}pre{white-space:pre-wrap}a{color:inherit;border:0}.chapter{break-inside:auto}}
 
-@media(max-width:700px){body{font-size:17px}.book{padding:28px 24px;border-radius:0}.container{padding:0}.math-display{font-size:.95em;padding:14px 12px}pre{font-size:13px}.title h1,h1{font-size:40px}}</style></head><body><main class="container"><article class="book"><header class="title"><div class="kicker">Offline technical book</div><h1>How Models Learn to Move</h1><p class="subtitle">Speech-driven facial motion, lip-sync, talking heads, landmarks, 3D morphable models, diffusion, and the math of learning temporal behavior from first principles.</p><div class="meta">HTML/CSS book • KaTeX-rendered equations • generated for reading</div><div class="callout"><strong>Math rendering.</strong> KaTeX now renders display equations and inline notation in the web version.</div></header><svg aria-label="Pipeline diagram from condition to motion to rendering" class="diagram" role="img" viewbox="0 0 900 210" xmlns="http://www.w3.org/2000/svg"><style>.b{fill:#fff8ee;stroke:#7c3f20;stroke-width:2}.t{font:18px system-ui,sans-serif;fill:#1e1b18}.s{font:14px system-ui,sans-serif;fill:#6e6258}.a{stroke:#1f5f68;stroke-width:3;marker-end:url(#m)}</style><defs><marker id="m" markerheight="10" markerwidth="10" orient="auto" refx="8" refy="3"><path d="M0,0 L0,6 L9,3 z" fill="#1f5f68"></path></marker></defs><rect class="b" height="90" rx="14" width="160" x="25" y="45"></rect><text class="t" text-anchor="middle" x="105" y="82">Condition</text><text class="s" text-anchor="middle" x="105" y="109">audio / text / image</text><line class="a" x1="190" x2="275" y1="90" y2="90"></line><rect class="b" height="90" rx="14" width="165" x="280" y="45"></rect><text class="t" text-anchor="middle" x="362" y="82">Motion model</text><text class="s" text-anchor="middle" x="362" y="109">time + objectives</text><line class="a" x1="450" x2="535" y1="90" y2="90"></line><rect class="b" height="90" rx="14" width="160" x="540" y="45"></rect><text class="t" text-anchor="middle" x="620" y="82">Representation</text><text class="s" text-anchor="middle" x="620" y="109">landmarks / 3DMM</text><line class="a" x1="705" x2="790" y1="90" y2="90"></line><rect class="b" height="90" rx="14" width="80" x="795" y="45"></rect><text class="t" text-anchor="middle" x="835" y="82">Video</text><text class="s" text-anchor="middle" x="835" y="109">render</text></svg><nav class="toc"><h2>Contents</h2><ol><li><a href="#preface">Preface: the question behind every moving model</a></li>
+@media(max-width:700px){body{font-size:17px}.book{padding:28px 24px;border-radius:0}.container{padding:0}.math-display{font-size:.95em;padding:14px 12px}pre{font-size:13px}.title h1,h1{font-size:40px}}
+.codecard{background:var(--code);border:1px solid #decfb9;border-left:5px solid var(--accent2);border-radius:10px;padding:14px 16px;margin:20px 0;overflow-x:auto;font:14.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;tab-size:2}.codecard .math-inline .katex{font-size:1em}.codecard .line{min-height:1.45em}.formula-caption{font:600 12px/1.2 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+@media(max-width:700px){.codecard{font-size:13px;padding:12px 10px}.math-inline{white-space:normal}.math-display{max-width:100%}}
+</style></head><body><main class="container"><article class="book"><header class="title"><div class="kicker">Offline technical book</div><h1>How Models Learn to Move</h1><p class="subtitle">Speech-driven facial motion, lip-sync, talking heads, landmarks, 3D morphable models, diffusion, and the math of learning temporal behavior from first principles.</p><div class="meta">HTML/CSS book • KaTeX-rendered equations • generated for reading</div><div class="callout"><strong>Math rendering.</strong> KaTeX now renders display equations and inline notation in the web version.</div></header><svg aria-label="Pipeline diagram from condition to motion to rendering" class="diagram" role="img" viewbox="0 0 900 210" xmlns="http://www.w3.org/2000/svg"><style>.b{fill:#fff8ee;stroke:#7c3f20;stroke-width:2}.t{font:18px system-ui,sans-serif;fill:#1e1b18}.s{font:14px system-ui,sans-serif;fill:#6e6258}.a{stroke:#1f5f68;stroke-width:3;marker-end:url(#m)}</style><defs><marker id="m" markerheight="10" markerwidth="10" orient="auto" refx="8" refy="3"><path d="M0,0 L0,6 L9,3 z" fill="#1f5f68"></path></marker></defs><rect class="b" height="90" rx="14" width="160" x="25" y="45"></rect><text class="t" text-anchor="middle" x="105" y="82">Condition</text><text class="s" text-anchor="middle" x="105" y="109">audio / text / image</text><line class="a" x1="190" x2="275" y1="90" y2="90"></line><rect class="b" height="90" rx="14" width="165" x="280" y="45"></rect><text class="t" text-anchor="middle" x="362" y="82">Motion model</text><text class="s" text-anchor="middle" x="362" y="109">time + objectives</text><line class="a" x1="450" x2="535" y1="90" y2="90"></line><rect class="b" height="90" rx="14" width="160" x="540" y="45"></rect><text class="t" text-anchor="middle" x="620" y="82">Representation</text><text class="s" text-anchor="middle" x="620" y="109">landmarks / 3DMM</text><line class="a" x1="705" x2="790" y1="90" y2="90"></line><rect class="b" height="90" rx="14" width="80" x="795" y="45"></rect><text class="t" text-anchor="middle" x="835" y="82">Video</text><text class="s" text-anchor="middle" x="835" y="109">render</text></svg><nav class="toc"><h2>Contents</h2><ol><li><a href="#preface">Preface: the question behind every moving model</a></li>
 <li><a href="#ch1">1. Motion as a sequence of states</a></li>
 <li><a href="#ch2">2. Audio, video, and text as conditioning signals</a></li>
 <li><a href="#ch3">3. The smallest moving model: predicting the next point</a></li>
@@ -59,19 +62,10 @@ window.addEventListener('load', function () {
 <div class="callout"><strong>Reading path.</strong> If you want implementation value, read chapters 1–8, then the lab chapters 15–17. If you want theory, read chapters 2–6 and Appendix A. If you want current talking-head systems, read chapters 8–13.</div>
 </section>
 <section class="chapter"><h2 id="ch1">1. Motion as a sequence of states</h2>
-<p>A static image is a sample. Motion is a path. The first useful abstraction is a time-indexed state vector. Let t index frames, with t = 1,...,T. At each frame the system has a state <span class="math-inline" data-tex="x_t">x_t</span>. For a face, <span class="math-inline" data-tex="x_t">x_t</span> may be 2D landmarks, 3D mesh vertices, <span class="math-inline" data-tex="\mathrm{3DMM}">3DMM</span> coefficients, head pose, expression blendshapes, or pixels. For a body, <span class="math-inline" data-tex="x_t">x_t</span> may be joint positions, joint rotations, root velocity, contacts, or a learned latent token. The sequence is <span class="math-inline" data-tex="x_{1:T}">x_{1:T}</span> = (x_1, x_2, ..., x_T).</p>
-<pre><code>Landmarks:       x_t in R^(K*2)        K points, each (u, v)
-3D landmarks:    x_t in R^(K*3)        K points, each (X, Y, Z)
-3DMM face:       x_t = [alpha_id, alpha_exp_t, beta_tex, R_t, tau_t, gamma_t]
-Skeleton:        x_t = [root_t, q_1,t, ..., q_J,t, contacts_t]
-Video:           x_t in R^(H*W*C)      pixels at frame t
-Latent video:    z_t in R^(h*w*c)      compressed VAE latent frame</code></pre>
+<p>A static image is a sample. Motion is a path. The first useful abstraction is a time-indexed state vector. Let t index frames, with t = 1,...,T. At each frame the system has a state <span class="math-inline" data-tex="x_t">x_t</span>. For a face, <span class="math-inline" data-tex="x_t">x_t</span> may be 2D landmarks, 3D mesh vertices, <span class="math-inline" data-tex="\mathrm{3DMM}">3DMM</span> coefficients, head pose, expression blendshapes, or pixels. For a body, <span class="math-inline" data-tex="x_t">x_t</span> may be joint positions, joint rotations, root velocity, contacts, or a learned latent token. The sequence is <span class="math-inline" data-tex="x_{1:T}">x_{1:T}</span> = (<span class="math-inline" data-tex="x_1">x_1</span>, <span class="math-inline" data-tex="x_2">x_2</span>, ..., <span class="math-inline" data-tex="x_T">x_T</span>).</p>
+<div class="codecard"><div class="line">Landmarks:       <span class="math-inline" data-tex="x_t">x_t</span> in <span class="math-inline" data-tex="\mathbb R^{K\times 2}">R^(K*2)</span>        K points, each (u, v)</div><div class="line">3D landmarks:    <span class="math-inline" data-tex="x_t">x_t</span> in <span class="math-inline" data-tex="\mathbb R^{K\times 3}">R^(K*3)</span>        K points, each (X, Y, Z)</div><div class="line"><span class="math-inline" data-tex="\mathrm{3DMM}">3DMM</span> face:       <span class="math-inline" data-tex="x_t">x_t</span> = [<span class="math-inline" data-tex="\alpha_{\mathrm{id}}">alpha_id</span>, <span class="math-inline" data-tex="\alpha_{\mathrm{exp},t}">alpha_exp_t</span>, <span class="math-inline" data-tex="\beta_{\mathrm{tex}}">beta_tex</span>, <span class="math-inline" data-tex="R_t">R_t</span>, <span class="math-inline" data-tex="\tau_t">tau_t</span>, <span class="math-inline" data-tex="\gamma_t">gamma_t</span>]</div><div class="line">Skeleton:        <span class="math-inline" data-tex="x_t">x_t</span> = [<span class="math-inline" data-tex="\operatorname{root}_t">root_t</span>, <span class="math-inline" data-tex="q_{1,t}">q_1,t</span>, ..., <span class="math-inline" data-tex="q_{J,t}">q_J,t</span>, <span class="math-inline" data-tex="\operatorname{contacts}_t">contacts_t</span>]</div><div class="line">Video:           <span class="math-inline" data-tex="x_t">x_t</span> in <span class="math-inline" data-tex="\mathbb R^{H\times W\times C}">R^(H*W*C)</span>      pixels at frame t</div><div class="line">Latent video:    <span class="math-inline" data-tex="z_t">z_t</span> in <span class="math-inline" data-tex="\mathbb R^{h\times w\times c}">R^(h*w*c)</span>      compressed VAE latent frame</div></div>
 <p>Why not learn pixels directly from the beginning? Because pixels entangle everything: identity, lighting, camera, texture, mouth shape, teeth visibility, tongue, hair, background, compression artifacts. A motion representation strips away parts of the problem. It says: first learn “where should things be?”; later learn “how should it look?”. This is why many talking-head systems use landmarks, <span class="math-inline" data-tex="\mathrm{3DMM}">3DMM</span> coefficients, or keypoints as intermediate controls.</p>
 <p>Motion has derivatives. Velocity <span class="math-inline" data-tex="v_t">v_t</span> = <span class="math-inline" data-tex="x_t">x_t</span> - <span class="math-inline" data-tex="x_{t-1}">x_{t-1}</span> says how state changes. Acceleration <span class="math-inline" data-tex="a_t">a_t</span> = <span class="math-inline" data-tex="x_t">x_t</span> - 2<span class="math-inline" data-tex="x_{t-1}">x_{t-1}</span> + <span class="math-inline" data-tex="x_{t-2}">x_{t-2}</span> says how velocity changes. Humans are sensitive to acceleration discontinuities: a mouth can be slightly wrong in position yet acceptable if it moves smoothly, while correct landmarks with jitter look fake. This is why temporal losses often matter more than a single-frame reconstruction loss.</p>
-<pre><code>Position loss:      L_pos = sum_t ||x_t - y_t||_1
-Velocity loss:      L_vel = sum_t ||(x_t-x_{t-1}) - (y_t-y_{t-1})||_1
-Acceleration loss:  L_acc = sum_t ||(x_t-2x_{t-1}+x_{t-2}) - (y_t-2y_{t-1}+y_{t-2})||_1
-Smoothness prior:   L_smooth = sum_t ||x_t - 2x_{t-1} + x_{t-2}||_2^2</code></pre>
 <div class="math-display"><div class="math-note">Rendered losses</div>
 \[
 \begin{aligned}
@@ -87,11 +81,6 @@ L_{\mathrm{smooth}} &amp;= \sum_t \lVert x_t-2x_{t-1}+x_{t-2}\rVert_2^2
 <section class="chapter"><h2 id="ch2">2. Audio, video, and text as conditioning signals</h2>
 <p>Audio is not “just another vector”. Speech audio has structure across multiple time scales. At milliseconds, waveform oscillations encode pitch and timbre. At tens of milliseconds, spectral envelopes encode phones. At hundreds of milliseconds, coarticulation and syllable stress shape visible mouth motion. At seconds, emotion, speaking style, and discourse affect head pose and expression. A talking-head model must decide which time scale controls which part of the face.</p>
 <p>A common pipeline transforms raw waveform a[n] into frame-level features. Classical features include mel spectrograms and MFCCs. Modern systems often use self-supervised speech encoders such as wav2vec-style or HuBERT-style features because they encode phonetic content with robustness. If the video runs at <span class="math-inline" data-tex="F_v">F_v</span> frames per second and the audio feature extractor outputs <span class="math-inline" data-tex="F_a">F_a</span> features per second, alignment is required. A video frame at time <span class="math-inline" data-tex="t/F_v">t/F_v</span> sees an audio window centered at the same wall-clock time.</p>
-<pre><code>Waveform:          a[n], sampled at 16 kHz or 48 kHz
-STFT:              S(m, k) = sum_n a[n] w[n-mH] exp(-i 2*pi*k*n/N)
-Mel energy:        M(m, b) = sum_k mel_filter_b(k) |S(m,k)|^2
-Log-mel:           e(m,b) = log(M(m,b) + epsilon)
-Condition window:  c_t = e[m(t)-r : m(t)+r, :]</code></pre>
 <div class="math-display"><div class="math-note">Rendered audio features</div>
 \[
 \begin{aligned}
@@ -104,11 +93,6 @@ c_t &amp;= e[m(t)-r:m(t)+r,:]
 <p>Video is both target and condition. In self-reconstruction tasks, a system may take a reference image <span class="math-inline" data-tex="I_{\mathrm{ref}}">I_ref</span> and audio A, then produce frames <span class="math-inline" data-tex="I_{1:T}">I_{1:T}</span>. The reference image supplies identity, texture, lighting, hair, and background. The audio supplies motion timing. Some methods also take a driving video, landmarks, depth, or pose sequence. The harder the target photorealism, the more the model needs a representation that separates identity from motion.</p>
 <p>Text controls motion differently. Text has sparse semantic events: walk, turn, sit, wave, shrug. A text-to-motion model maps language embeddings to body motion tokens or continuous joint sequences. There is no frame-exact alignment unless timestamps are given. Contrast this with lip-sync, where a bilabial closure for /p/, /b/, or /m/ must occur within a narrow audio-video window. This difference explains why lip-sync uses sync discriminators and local audio windows, while text-to-motion often uses sequence-level generative objectives and retrieval metrics.</p>
 <p>Conditioning can be early, late, or cross-attentive. Early fusion concatenates audio features to the input at every time step. Late fusion encodes audio and motion separately, then merges hidden states. Cross-attention lets motion queries attend to audio keys and values, so each predicted frame can select relevant acoustic context. Modern transformer models favor cross-attention because coarticulation is not perfectly local: a current mouth shape depends on past and future phonemes.</p>
-<pre><code>Attention(Q,K,V) = softmax(Q K^T / sqrt(d)) V
-
-Motion queries:       Q = W_q h_motion_t
-Audio keys/values:    K = W_k h_audio_m,  V = W_v h_audio_m
-Cross-attention says: for this output frame, which audio moments matter?</code></pre>
 <div class="math-display"><div class="math-note">Rendered cross-attention</div>
 \[
 \operatorname{Attention}(Q,K,V)=\operatorname{softmax}\left(\frac{QK^{\top}}{\sqrt d}\right)V
@@ -119,16 +103,7 @@ Q=W_qh^{\mathrm{motion}}_t,\qquad K=W_kh^{\mathrm{audio}}_m,\qquad V=W_vh^{\math
 <p>Text and audio can also be style conditions. A speaker identity embedding can control articulation amplitude. An emotion label can bias brow, cheek, and head motion. A reference clip can supply a latent style vector. The danger is leakage: if a model uses identity embedding to memorize training speakers, it may fail on new faces. Good systems distinguish content, identity, pose, expression, and style even when the dataset entangles them.</p>
 </section>
 <section class="chapter"><h2 id="ch3">3. The smallest moving model: predicting the next point</h2>
-<p>Before landmarks or diffusion, consider a point moving in one dimension. The training data are sequences y_{1:T}. A model predicts <span class="math-inline" data-tex="x_t">x_t</span> from previous observations and conditions. The autoregressive factorization is the cleanest first model of motion:</p>
-<pre><code>p(x_1:T | c) = product_t p(x_t | x_&lt;t, c)
-
-Deterministic version:
-    h_t = RNN(h_{t-1}, x_{t-1}, c_t)
-    x_t = W h_t + b
-
-Gaussian likelihood:
-    p(x_t | x_&lt;t,c) = Normal(mu_theta(h_t), Sigma_theta(h_t))
-    L_NLL = sum_t [0.5 (y_t-mu_t)^T Sigma_t^-1 (y_t-mu_t) + 0.5 log |Sigma_t|]</code></pre>
+<p>Before landmarks or diffusion, consider a point moving in one dimension. The training data are sequences <span class="math-inline" data-tex="y_{1:T}">y_{1:T}</span>. A model predicts <span class="math-inline" data-tex="x_t">x_t</span> from previous observations and conditions. The autoregressive factorization is the cleanest first model of motion:</p>
 <div class="math-display"><div class="math-note">Rendered autoregressive likelihood</div>
 \[
 p(x_{1:T}\mid c)=\prod_{t=1}^{T}p(x_t\mid x_{&lt;t},c)
@@ -144,29 +119,11 @@ L_{\mathrm{NLL}} &amp;= \sum_t \left[\tfrac12(y_t-\mu_t)^\top\Sigma_t^{-1}(y_t-\
 <p>Teacher forcing trains an autoregressive model by feeding ground-truth previous frames during training. At inference it feeds its own predictions. This mismatch causes exposure bias: small errors accumulate because the model has never learned to recover from its own mistakes. Scheduled sampling, noise injection, sequence-level training, diffusion, and non-autoregressive models are attempts to reduce this gap.</p>
 <p>Non-autoregressive models predict the whole sequence at once: <span class="math-inline" data-tex="x_{1:T}">x_{1:T}</span> = <span class="math-inline" data-tex="f_\theta(c)">f_theta(c)</span>. They are faster and can use future context, which is useful for offline talking-head generation. But they may lack the causal discipline needed for streaming. Many practical systems are hybrid: an encoder sees the full audio; a decoder predicts frame-level motion; a temporal smoother or renderer enforces continuity.</p>
 <p>The next-point example also reveals why derivatives matter. Suppose ground truth <span class="math-inline" data-tex="y_t">y_t</span> is a smooth sinusoid. A model can have low position error while introducing frame-to-frame jitter. Human perception punishes jitter strongly. For lips, jitter near the mouth corners makes identity look unstable. For body motion, foot sliding breaks physical plausibility. Thus evaluation must inspect not only position error but velocity spectra, acceleration, contact consistency, and sync timing.</p>
-<pre><code>A useful debugging plot for any motion model:
-1. y_t and x_t positions over time
-2. velocity curves y_t-y_{t-1}, x_t-x_{t-1}
-3. acceleration curves
-4. Fourier spectrum of error
-5. condition signal, e.g. phoneme or audio energy, aligned with motion</code></pre>
+<div class="codecard"><div class="line">A useful debugging plot for any motion model:</div><div class="line">1. <span class="math-inline" data-tex="y_t">y_t</span> and <span class="math-inline" data-tex="x_t">x_t</span> positions over time</div><div class="line">2. velocity curves <span class="math-inline" data-tex="y_t">y_t</span>-<span class="math-inline" data-tex="y_{t-1}">y_{t-1}</span>, <span class="math-inline" data-tex="x_t">x_t</span>-<span class="math-inline" data-tex="x_{t-1}">x_{t-1}</span></div><div class="line">3. acceleration curves</div><div class="line">4. Fourier spectrum of error</div><div class="line">5. condition signal, e.g. phoneme or audio energy, aligned with motion</div></div>
 </section>
 <section class="chapter"><h2 id="ch4">4. Geometry of faces and bodies</h2>
 <p>A face landmark is a tracked semantic point: lip corner, eyelid, nose tip, jawline, brow. A landmark detector such as MediaPipe FaceLandmarker predicts a dense set of 2D or 3D face points. For learning, landmarks are attractive because they compress pixels into a small motion vector. But landmarks are not the face. They omit teeth, tongue, wrinkles, skin sliding, specular highlights, and much of identity.</p>
 <p>A 3D morphable model, or <span class="math-inline" data-tex="\mathrm{3DMM}">3DMM</span>, represents a face mesh as a mean shape plus linear bases. Identity coefficients control person-specific geometry; expression coefficients control deformations; texture coefficients control appearance. Many talking-head systems use <span class="math-inline" data-tex="\mathrm{3DMM}">3DMM</span> coefficients as an intermediate because they provide explicit head pose, expression, and camera projection.</p>
-<pre><code>Shape mesh:
-    S(alpha, delta) = S_bar + B_id alpha + B_exp delta
-
-Texture:
-    T(beta) = T_bar + B_tex beta
-
-Pose and projection:
-    X_cam = R X + tau
-    u = f_x X_cam_x / X_cam_z + c_x
-    v = f_y X_cam_y / X_cam_z + c_y
-
-Weak perspective simplification:
-    [u, v]^T = s * Pi(R X + tau), where Pi drops z</code></pre>
 <div class="math-display"><div class="math-note">Rendered 3DMM and projection</div>
 \[
 \begin{aligned}
@@ -179,47 +136,24 @@ v=f_y\frac{X_{\mathrm{cam},y}}{X_{\mathrm{cam},z}}+c_y \\
 \end{aligned}
 \]</div>
 <p>Rotations require care. Euler angles are intuitive but discontinuous and order-dependent. Rotation matrices are stable but overparameterized. Quaternions avoid gimbal lock but have a sign ambiguity: q and -q represent the same rotation. Continuous <span class="math-inline" data-tex="6\mathrm{D}">6D</span> rotation representations use the first two columns of a rotation matrix and orthonormalize them. Body-motion papers often use <span class="math-inline" data-tex="6\mathrm{D}">6D</span> rotations because neural networks regress them smoothly.</p>
-<pre><code>6D rotation recovery:
-    a = r_1 / ||r_1||
-    b_tmp = r_2 - (a dot r_2) a
-    b = b_tmp / ||b_tmp||
-    c = a cross b
-    R = [a b c]</code></pre>
+<div class="codecard"><div class="line"><span class="math-inline" data-tex="6\mathrm{D}">6D</span> rotation recovery:</div><div class="line">    a = <span class="math-inline" data-tex="r_1">r_1</span> / ||<span class="math-inline" data-tex="r_1">r_1</span>||</div><div class="line">    <span class="math-inline" data-tex="b_{\mathrm{tmp}}">b_tmp</span> = <span class="math-inline" data-tex="r_2">r_2</span> - (a dot <span class="math-inline" data-tex="r_2">r_2</span>) a</div><div class="line">    b = <span class="math-inline" data-tex="b_{\mathrm{tmp}}">b_tmp</span> / ||<span class="math-inline" data-tex="b_{\mathrm{tmp}}">b_tmp</span>||</div><div class="line">    c = a cross b</div><div class="line">    R = [a b c]</div></div>
 <p>Kinematics maps local joint rotations to global positions. For a skeleton tree, each joint has a parent. The global transform of a joint is the product of transforms along the chain from root to joint. This is why a hip rotation moves knees, ankles, and feet. Losses on joint positions are easier to understand; losses on rotations preserve articulation. Good body-motion models often use both.</p>
-<pre><code>For joint j with parent p(j):
-    G_root = T_root R_root
-    G_j = G_p(j) * T_offset_j * R_j
-    position_j = G_j [0,0,0,1]^T</code></pre>
+<div class="codecard"><div class="line">For joint j with parent p(j):</div><div class="line"> <span class="math-inline" data-tex="G_{\mathrm{root}}">G_root</span> = <span class="math-inline" data-tex="T_{\mathrm{root}}">T_root</span> <span class="math-inline" data-tex="R_{\mathrm{root}}">R_root</span></div><div class="line"> <span class="math-inline" data-tex="G_j">G_j</span> = <span class="math-inline" data-tex="G_{p(j)}">G_p(j)</span> * <span class="math-inline" data-tex="T_{\mathrm{offset},j}">T_offset_j</span> * <span class="math-inline" data-tex="R_j">R_j</span></div><div class="line">    <span class="math-inline" data-tex="\operatorname{position}_j">position_j</span> = <span class="math-inline" data-tex="G_j">G_j</span> [0,0,0,1]^T</div></div>
 <p>Faces have a different geometry problem. The lips are not rigid bones. Expression blendshapes approximate soft tissue deformation by linear basis vectors. A mouth closure can be represented by expression coefficients, but the same audio can produce different geometry across identities. This is why identity conditioning and speaker-aware modeling matter. The model should learn that /m/ closes lips, not that a specific training speaker has a specific mouth width.</p>
 </section>
 <section class="chapter"><h2 id="ch5">5. Objectives: what the model is rewarded for</h2>
 <p>A model learns whatever its loss makes cheap. In motion generation, the obvious loss is reconstruction: predicted motion should match ground truth. But reconstruction alone rewards average behavior when the output is uncertain. A strong objective often combines geometric, temporal, perceptual, sync, adversarial, and regularization terms.</p>
-<pre><code>Total loss example:
-L = lambda_pos L_pos
-  + lambda_vel L_vel
-  + lambda_acc L_acc
-  + lambda_sync L_sync
-  + lambda_perc L_perc
-  + lambda_adv L_adv
-  + lambda_id L_id
-  + lambda_reg L_reg</code></pre>
+<div class="math-display"><div class="math-note">Rendered total objective</div>\[
+L=\lambda_{\mathrm{pos}}L_{\mathrm{pos}}+\lambda_{\mathrm{vel}}L_{\mathrm{vel}}+\lambda_{\mathrm{acc}}L_{\mathrm{acc}}+\lambda_{\mathrm{sync}}L_{\mathrm{sync}}+\lambda_{\mathrm{perc}}L_{\mathrm{perc}}+\lambda_{\mathrm{adv}}L_{\mathrm{adv}}+\lambda_{\mathrm{id}}L_{\mathrm{id}}+\lambda_{\mathrm{reg}}L_{\mathrm{reg}}
+\]</div>
 <p>For landmarks or 3D coefficients, <span class="math-inline" data-tex="L_1">L1</span> is common because it is less dominated by outliers than <span class="math-inline" data-tex="L_2">L2</span>. For meshes, vertex loss sums distances over vertices. Chamfer distance appears when point sets lack fixed correspondence. If P and Q are point clouds, Chamfer finds nearest neighbors in both directions. It is useful for unordered geometry, but less ideal for semantic face landmarks where point identity matters.</p>
-<pre><code>L1:        ||x-y||_1 = sum_i |x_i-y_i|
-L2/MSE:    ||x-y||_2^2 = sum_i (x_i-y_i)^2
-Chamfer:   CD(P,Q) = sum_{p in P} min_{q in Q} ||p-q||_2^2
-                 + sum_{q in Q} min_{p in P} ||q-p||_2^2</code></pre>
+<div class="math-display"><div class="math-note">Rendered geometry losses</div>\[
+\lVert x-y\rVert_1=\sum_i |x_i-y_i|,\qquad \lVert x-y\rVert_2^2=\sum_i(x_i-y_i)^2
+\]
+\[
+\operatorname{CD}(P,Q)=\sum_{p\in P}\min_{q\in Q}\lVert p-q\rVert_2^2+\sum_{q\in Q}\min_{p\in P}\lVert q-p\rVert_2^2
+\]</div>
 <p>Lip-sync needs a special loss because good-looking video can still be temporally wrong. SyncNet-style supervision trains an audio-visual model to decide whether a mouth crop and audio segment are synchronized. Wav2Lip uses a pre-trained lip-sync expert as a discriminator-like supervisory signal: generated mouth frames should be judged in sync with the audio. The key idea is that the loss is not raw pixels; it is distance in a learned audio-visual embedding space.</p>
-<pre><code>Audio encoder:       e_a = A(audio_window)
-Visual encoder:      e_v = V(mouth_frames)
-Cosine similarity:   s = (e_a dot e_v) / (||e_a|| ||e_v||)
-Positive pair:       audio and video from same time
-Negative pair:       audio and video offset in time
-
-Binary sync loss:
-    L_sync = - y log sigma(s) - (1-y) log(1-sigma(s))
-
-InfoNCE variant for batch i:
-    L_i = - log exp(sim(a_i,v_i)/tau) / sum_j exp(sim(a_i,v_j)/tau)</code></pre>
 <div class="math-display"><div class="math-note">Rendered sync losses</div>
 \[
 s=\frac{e_a^{\top}e_v}{\lVert e_a\rVert\lVert e_v\rVert},\qquad
@@ -233,12 +167,6 @@ L_i=-\log\frac{\exp(\operatorname{sim}(a_i,v_i)/\tau)}{\sum_j\exp(\operatorname{
 </section>
 <section class="chapter"><h2 id="ch6">6. Latent variables, VAEs, discrete tokens, and codebooks</h2>
 <p>Motion is multimodal: many futures fit the same condition. Latent-variable models introduce z to explain variation not determined by c. Instead of <span class="math-inline" data-tex="p(x\mid c)">p(x|c)</span>, they model <span class="math-inline" data-tex="p(x\mid c)">p(x|c)</span> = integral <span class="math-inline" data-tex="p(x\mid z,c)">p(x|z,c)</span> <span class="math-inline" data-tex="p(z\mid c)">p(z|c)</span> dz. In practice, a VAE trains an encoder <span class="math-inline" data-tex="q_\phi(z\mid x,c)">q_phi(z|x,c)</span> and decoder <span class="math-inline" data-tex="p_\theta(x\mid z,c)">p_theta(x|z,c)</span>. The encoder sees the answer during training and learns a compact latent. The decoder learns to reconstruct from z and c.</p>
-<pre><code>VAE objective, negative ELBO:
-L = E_{z ~ q_phi(z|x,c)}[- log p_theta(x|z,c)]
-    + beta * KL(q_phi(z|x,c) || p(z|c))
-
-Reparameterization:
-    z = mu_phi(x,c) + sigma_phi(x,c) * epsilon, epsilon ~ Normal(0,I)</code></pre>
 <div class="math-display"><div class="math-note">Rendered conditional VAE</div>
 \[
 \mathcal L_{\mathrm{VAE}}=\mathbb E_{z\sim q_\phi(z\mid x,c)}[-\log p_\theta(x\mid z,c)]+\beta D_{\mathrm{KL}}(q_\phi(z\mid x,c)\Vert p(z\mid c))
@@ -248,27 +176,26 @@ z=\mu_\phi(x,c)+\sigma_\phi(x,c)\odot\epsilon,\qquad \epsilon\sim\mathcal N(0,I)
 \]</div>
 <p>The KL term prevents the latent space from becoming arbitrary memorization. If beta is too high, the decoder ignores z and outputs average motion; if too low, sampling becomes poor. Conditional VAEs have been used for speech-driven gesture and facial animation because style and expression variation are real, not noise.</p>
 <p>Discrete tokens are another way to structure motion. A vector-quantized VAE learns a codebook of motion primitives. The encoder maps motion frames or clips to continuous vectors; each vector is replaced by its nearest codebook entry. A transformer can then model motion as a language of discrete codes. This strategy appears in text-to-motion systems such as T2M-GPT and MotionGPT-style framing: first compress motion into tokens, then learn token sequences conditioned on text.</p>
-<pre><code>VQ assignment:
-    k = argmin_j ||z_e(x) - e_j||_2
-    z_q = e_k
-
-VQ loss:
-    L = L_recon + ||sg[z_e]-e_k||_2^2 + beta ||z_e-sg[e_k]||_2^2
-
-Token model:
-    p(k_1:N | text) = product_i p(k_i | k_&lt;i, text)</code></pre>
+<div class="math-display"><div class="math-note">Rendered VQ motion-token objective</div>\[
+k=\arg\min_j\lVert z_e(x)-e_j\rVert_2,\qquad z_q=e_k
+\]
+\[
+L=L_{\mathrm{recon}}+\lVert \operatorname{sg}[z_e]-e_k\rVert_2^2+\beta\lVert z_e-\operatorname{sg}[e_k]\rVert_2^2
+\]
+\[
+p(k_{1:N}\mid \mathrm{text})=\prod_i p(k_i\mid k_{&lt;i},\mathrm{text})
+\]</div>
 <p>Discrete motion tokens are useful because transformers are excellent language models. They turn a continuous trajectory problem into a sequence modeling problem. But quantization can introduce jitter or lose fine articulations. For speech lips, very small timing errors are visible; a codebook must be fine enough to represent bilabial closures, rounded vowels, jaw drops, and asymmetric mouth shapes.</p>
 <p>Latents also appear in video diffusion. Modern image and video generators often encode pixels into a lower-dimensional latent space with a VAE, diffuse in that space, and decode to pixels. This saves memory and lets the diffusion model focus on semantic structure. In talking-head generation, the latent must preserve identity while allowing mouth and expression motion. If the latent bottleneck removes teeth or lip detail, no later loss can restore precise articulation.</p>
 </section>
 <section class="chapter"><h2 id="ch7">7. Transformers and temporal attention</h2>
 <p>RNNs process sequences step by step. Temporal convolutions process local windows. Transformers process all positions with attention. For motion, attention answers: which past or future frames, audio segments, or text tokens should influence this output frame? This is a natural fit for coarticulation, where the visible mouth at time t depends on surrounding phonemes.</p>
-<pre><code>Given token matrix X in R^(T*d):
-    Q = X W_Q
-    K = X W_K
-    V = X W_V
-    Attn(X) = softmax(Q K^T / sqrt(d_k)) V
-
-Multi-head attention repeats this with different projections and concatenates heads.</code></pre>
+<div class="math-display"><div class="math-note">Rendered transformer attention</div>\[
+Q=XW_Q,\qquad K=XW_K,\qquad V=XW_V
+\]
+\[
+\operatorname{Attn}(X)=\operatorname{softmax}\left(\frac{QK^\top}{\sqrt{d_k}}\right)V
+\]</div>
 <p>Self-attention within motion lets frames coordinate with each other. Cross-attention from motion to audio lets each output frame query the speech signal. Positional encodings are required because attention alone is permutation-invariant. Sinusoidal encodings, learned frame embeddings, relative position biases, and rotary embeddings all inject time order.</p>
 <p>Causality is a design choice. For real-time lip-sync, frame t cannot depend on future audio beyond an allowed latency. For offline video generation, using future context improves quality because the model can anticipate mouth closures and pauses. Papers differ here, so comparisons must ask whether the model is streaming or non-streaming.</p>
 <p>FaceFormer is a useful example of transformer thinking in speech-driven 3D facial animation. It maps speech features to sequences of 3D face vertices, using biased causal multi-head attention to capture audio context and autoregressive vertex dynamics. CodeTalker later emphasizes a discrete motion prior: learn a compact codebook of facial motion, then predict codes from speech. These methods show a shift from direct regression toward structured sequence modeling.</p>
@@ -278,18 +205,7 @@ Multi-head attention repeats this with different projections and concatenates he
 <p>LipNet is historically important because it showed end-to-end sentence-level lipreading with spatiotemporal neural networks and sequence decoding. It is not a talking-head generator, but it teaches a key lesson: visual speech has enough structured information that neural networks can align mouth motion with language. If a model can read lips from video, another model can use the same audiovisual structure to generate lips from speech.</p>
 <p>SyncNet-style systems learn whether audio and video are in sync by training on positive aligned pairs and negative shifted pairs. This changes lip-sync evaluation from subjective watching to learned audiovisual correspondence. The exact architecture can vary, but the principle is simple: encode a short audio window and a short mouth video window into a common space; synchronized pairs should be close and unsynchronized pairs far apart.</p>
 <p>Wav2Lip’s core contribution is practical and still influential: use a strong pre-trained lip-sync expert to supervise a generator. The generator receives a face crop with the lower half masked or corrupted plus audio features, and predicts a mouth region. A visual quality discriminator improves realism; the sync expert forces the generated mouth to match speech timing. This directly attacks a common failure of earlier talking-head systems: nice faces with wrong words.</p>
-<pre><code>Wav2Lip-style training sketch:
-Input:
-    face frames with mouth region masked
-    mel spectrogram window aligned to target frame
-Generator:
-    U-Net/encoder-decoder predicts corrected mouth frames
-Losses:
-    L_recon = L1(generated, target)
-    L_sync  = distance(sync_audio(audio), sync_video(generated_mouth))
-    L_adv   = visual quality discriminator loss
-Output:
-    face frame with synchronized lips</code></pre>
+<div class="codecard"><div class="line">Wav2Lip-style training sketch:</div><div class="line">Input:</div><div class="line">    face frames with mouth region masked</div><div class="line">    mel spectrogram window aligned to target frame</div><div class="line">Generator:</div><div class="line">    U-Net/encoder-decoder predicts corrected mouth frames</div><div class="line">Losses:</div><div class="line"> <span class="math-inline" data-tex="L_{\mathrm{recon}}">L_recon</span> = L1(generated, target)</div><div class="line"> <span class="math-inline" data-tex="L_{\mathrm{sync}}">L_sync</span>  = distance(sync_audio(audio), sync_video(generated_mouth))</div><div class="line"> <span class="math-inline" data-tex="L_{\mathrm{adv}}">L_adv</span>   = visual quality discriminator loss</div><div class="line">Output:</div><div class="line">    face frame with synchronized lips</div></div>
 <p>The deep principle is expert supervision. Instead of expecting pixel loss to discover speech timing, train or borrow a network whose entire job is audio-visual sync. Then use its embedding as a differentiable measuring instrument. This pattern appears beyond lip-sync: use a frozen identity network for identity, a perceptual network for visual quality, a pose estimator for body plausibility, or a CLIP-like model for text-motion alignment.</p>
 <p>But a sync expert has limits. It may focus on mouth crops and ignore head motion or expression. It may be biased toward frontal videos and specific languages. It can be fooled by unnatural but discriminative mouth movements. Therefore sync loss should be one component, not the whole definition of quality. A production model needs lip accuracy, identity preservation, temporal stability, emotion, gaze, and rendering quality.</p>
 </section>
@@ -297,36 +213,14 @@ Output:
 <p>Landmark-mediated systems split talking-head generation into two stages: audio-to-motion and motion-to-video. The first network predicts landmarks or keypoints from audio. The second network renders a face conditioned on those landmarks. This decomposition is appealing because landmark trajectories are easier to learn than pixels and easier to debug than hidden latents.</p>
 <p>MakeItTalk is a representative speaker-aware talking-head system. It predicts facial landmarks from speech while modeling speaker identity and disentangling content from speaker-specific motion tendencies. The output landmarks drive animation of a portrait. The paper emphasizes that different speakers articulate differently; a single deterministic mapping from phoneme to landmark motion loses style.</p>
 <p>A landmark pipeline resembles an Audio2MotionNet system. First detect face landmarks in training videos. Normalize them to remove global scale, translation, and sometimes head pose. Extract audio windows. Train a temporal model to map audio features to landmark offsets or expression landmarks. At inference, predict landmarks for new audio, optionally smooth them, then render with a portrait animation network or a geometric warper.</p>
-<pre><code>Training data per clip:
-    audio A
-    frames I_1:T
-    landmarks L_1:T = detector(I_1:T)
-
-Normalize:
-    L'_t = normalize(L_t; face_bbox, eye_distance, canonical pose)
-
-Model:
-    L_hat_1:T = f_theta(audio_features(A), identity/style)
-
-Loss:
-    L = ||L_hat-L'||_1 + lambda_vel ||Delta L_hat-Delta L'||_1 + lambda_sync L_sync</code></pre>
+<div class="codecard"><div class="line">Training data per clip:</div><div class="line">    audio A</div><div class="line">    frames <span class="math-inline" data-tex="I_{1:T}">I_1:T</span></div><div class="line">    landmarks <span class="math-inline" data-tex="L_{1:T}">L_1:T</span> = detector(<span class="math-inline" data-tex="I_{1:T}">I_1:T</span>)</div><div class="line"></div><div class="line">Normalize:</div><div class="line">    <span class="math-inline" data-tex="L'_t">L'_t</span> = normalize(<span class="math-inline" data-tex="L_t">L_t</span>; <span class="math-inline" data-tex="\operatorname{face\_bbox}">face_bbox</span>, <span class="math-inline" data-tex="\operatorname{eye\_distance}">eye_distance</span>, canonical pose)</div><div class="line"></div><div class="line">Model:</div><div class="line"> <span class="math-inline" data-tex="\hat L_{1:T}">L_hat_1:T</span> = f_theta(audio_features(A), identity/style)</div><div class="line"></div><div class="line">Loss:</div><div class="line">    L = ||L_hat-L'||_1 + lambda_vel ||Delta L_hat-Delta L'||_1 + lambda_sync <span class="math-inline" data-tex="L_{\mathrm{sync}}">L_sync</span></div></div>
 <p>The main benefit is interpretability. If the generated video fails, inspect the landmarks. Are lips too closed? Are corners jittering? Is jaw motion delayed? Are brows static? This is invaluable for systems like ExpressiveSync, where the product goal is not merely mouth correctness but expressive, believable facial motion from speech.</p>
 <p>The main drawback is information loss. Landmarks do not encode teeth, tongue, lip thickness, wrinkles, or shading. They also depend on detector quality. If MediaPipe or another detector jitters, misses profile faces, or has systematic bias, the model learns that bias. Dense landmarks help but do not solve rendering. This is why many modern systems move from landmarks to <span class="math-inline" data-tex="\mathrm{3DMM}">3DMM</span> coefficients, implicit keypoints, or diffusion-based neural rendering.</p>
 </section>
 <section class="chapter"><h2 id="ch10">10. 3DMM and coefficient-mediated talking heads</h2>
 <p>A <span class="math-inline" data-tex="\mathrm{3DMM}">3DMM</span>-mediated system predicts parametric face motion rather than 2D landmarks. The target may include expression coefficients, jaw pose, eye pose, head rotation, translation, and sometimes camera. SadTalker is a clear example: it learns realistic 3D motion coefficients for audio-driven single-image talking face animation, then uses a renderer to animate the portrait. The coefficient layer provides a semantic bottleneck between audio and pixels.</p>
 <p>The power of <span class="math-inline" data-tex="\mathrm{3DMM}">3DMM</span> coefficients is separation. Identity shape can come from the source image. Time-varying expression and pose can come from audio. The renderer can then combine them. This reduces the chance that audio prediction changes the person’s identity. It also allows explicit control: increase head pose, damp expression, stabilize eyes, or edit coefficients before rendering.</p>
-<pre><code>Typical coefficient vector at frame t:
-    c_t = [delta_exp_t, R_head_t, tau_head_t, jaw_t, eye_t]
-
-Source identity from image:
-    id = g_id(I_ref)
-
-Audio-to-coefficients:
-    c_1:T = f_audio(A, style, optional ref_pose)
-
-Rendering:
-    I_hat_t = Renderer(I_ref, id, c_t)</code></pre>
+<div class="codecard"><div class="line">Typical coefficient vector at frame t:</div><div class="line"> <span class="math-inline" data-tex="c_t">c_t</span> = [<span class="math-inline" data-tex="\delta_{\mathrm{exp},t}">delta_exp_t</span>, <span class="math-inline" data-tex="R_{\mathrm{head},t}">R_head_t</span>, <span class="math-inline" data-tex="\tau_{\mathrm{head},t}">tau_head_t</span>, jaw_t, eye_t]</div><div class="line"></div><div class="line">Source identity from image:</div><div class="line">    id = <span class="math-inline" data-tex="g_{\mathrm{id}}">g_id</span>(<span class="math-inline" data-tex="I_{\mathrm{ref}}">I_ref</span>)</div><div class="line"></div><div class="line">Audio-to-coefficients:</div><div class="line">    <span class="math-inline" data-tex="c_{1:T}">c_1:T</span> = <span class="math-inline" data-tex="f_{\mathrm{audio}}">f_audio</span>(A, style, optional ref_pose)</div><div class="line"></div><div class="line">Rendering:</div><div class="line"> <span class="math-inline" data-tex="\hat I_t">I_hat_t</span> = Renderer(<span class="math-inline" data-tex="I_{\mathrm{ref}}">I_ref</span>, id, <span class="math-inline" data-tex="c_t">c_t</span>)</div></div>
 <p>FaceFormer and CodeTalker focus on speech-driven 3D facial animation. Instead of directly producing video, they output 3D face mesh motion. FaceFormer uses transformer sequence modeling from speech to vertices. CodeTalker introduces a discrete motion prior, treating facial motion as codes that can be predicted from speech. These systems are valuable because they isolate the audio-to-geometry problem from the image-rendering problem.</p>
 <p>The coefficient approach has blind spots. <span class="math-inline" data-tex="\mathrm{3DMM}">3DMM</span> bases are linear and limited by training scans. Extreme expressions, tongue, teeth, and detailed lip contacts may be poorly represented. Fitting <span class="math-inline" data-tex="\mathrm{3DMM}">3DMM</span> coefficients to in-the-wild videos can be noisy, and that noise becomes supervision. The renderer may also produce uncanny results if coefficients leave the distribution seen during training.</p>
 <p>A robust <span class="math-inline" data-tex="\mathrm{3DMM}">3DMM</span> pipeline uses multiple losses: coefficient reconstruction, landmark reprojection, perceptual video quality, identity preservation, and temporal smoothness. If ground-truth coefficients come from a fitting algorithm, treat them as pseudo-labels, not perfect truth. Visual inspection of coefficient curves is mandatory. Jaw and mouth expression should correlate with audio energy and phonetic events; head pose should not jitter at phoneme frequency.</p>
@@ -334,38 +228,28 @@ Rendering:
 <section class="chapter"><h2 id="ch11">11. Neural rendering and portrait animation</h2>
 <p>Once motion is predicted, it must become pixels. Classical rendering projects a 3D mesh with texture. Neural rendering learns the mapping from control signal to image. A portrait animation model may take a source image and driving keypoints, then synthesize the target frame. The renderer must preserve identity and background while changing only the parts implied by motion.</p>
 <p>There are three common rendering strategies. Warping-based models estimate motion fields and sample from the source image. GAN-based models synthesize missing details and improve realism. Diffusion-based models denoise images or video latents conditioned on motion and audio. Warping preserves identity but struggles with occluded teeth or profile changes. Pure synthesis can invent details but may drift identity. Diffusion gives high fidelity but is computationally heavy and can be temporally unstable without video-aware design.</p>
-<pre><code>Image warping:
-    I_hat_t(u) = I_ref(u + flow_t(u))
-
-Composited rendering:
-    I_hat_t = mask_t * Synth_t + (1-mask_t) * Warp_t
-
-Neural renderer:
-    I_hat_t = R_theta(I_ref, motion_t, pose_t, audio_context)</code></pre>
+<div class="math-display"><div class="math-note">Rendered neural rendering operators</div>\[
+\hat I_t(u)=I_{\mathrm{ref}}(u+\operatorname{flow}_t(u))
+\]
+\[
+\hat I_t=m_t\odot \operatorname{Synth}_t+(1-m_t)\odot \operatorname{Warp}_t,
+\qquad
+\hat I_t=R_\theta(I_{\mathrm{ref}},\operatorname{motion}_t,\operatorname{pose}_t,\operatorname{audio})
+\]</div>
 <p>The hardest region is the mouth interior. A still image may not show teeth or tongue. When the target speech requires an open mouth, the model must hallucinate plausible interior appearance. This is why talking-head demos often fail on wide vowels, laughter, singing, or unusual dental appearance. A renderer that only warps the source cannot reveal unseen teeth; it needs a learned prior.</p>
 <p>Identity preservation is usually measured with a face-recognition embedding. Let phi be a frozen recognition network. The identity loss compares phi(<span class="math-inline" data-tex="I_{\mathrm{ref}}">I_ref</span>) and phi(<span class="math-inline" data-tex="\hat I_t">I_hat_t</span>). However, identity networks may be insensitive to mouth detail, and too much identity loss can suppress expression. Perceptual quality and expression accuracy must be balanced.</p>
-<pre><code>Identity loss:
-    L_id = sum_t (1 - cosine(phi(I_ref), phi(I_hat_t)))
-
-Perceptual loss:
-    L_perc = sum_l ||Phi_l(I_hat_t) - Phi_l(I_t)||_1
-
-Temporal image loss:
-    L_temp = sum_t ||(I_hat_t - warp(I_hat_{t-1}))||_1 over non-occluded pixels</code></pre>
+<div class="math-display"><div class="math-note">Rendered identity/perceptual/temporal losses</div>\[
+L_{\mathrm{id}}=\sum_t\left(1-\cos(\phi(I_{\mathrm{ref}}),\phi(\hat I_t))\right)
+\]
+\[
+L_{\mathrm{perc}}=\sum_\ell\lVert \Phi_\ell(\hat I_t)-\Phi_\ell(I_t)\rVert_1,
+\qquad
+L_{\mathrm{temp}}=\sum_t\lVert \hat I_t-\operatorname{warp}(\hat I_{t-1})\rVert_1
+\]</div>
 <p>Recent portrait animation systems such as LivePortrait emphasize efficiency and control. Instead of generating every pixel from scratch with a large diffusion model, they use compact motion representations, stitching, and retargeting controls to animate portraits quickly. This is important in product settings: a slightly less photorealistic model that is controllable, fast, and stable may be more useful than a huge model that gives beautiful but unpredictable clips.</p>
 </section>
 <section class="chapter"><h2 id="ch12">12. Diffusion models for motion and video</h2>
-<p>Diffusion models learn to generate by reversing corruption. Start with a clean sample x_0, such as a motion sequence or latent video. Add Gaussian noise over many steps until it becomes nearly pure noise. Train a network to predict the noise, the clean sample, or the score at each noise level. At inference, start from noise and iteratively denoise while conditioning on audio, text, image, pose, or landmarks.</p>
-<pre><code>Forward process:
-    q(x_t | x_{t-1}) = Normal(sqrt(1-beta_t) x_{t-1}, beta_t I)
-
-Closed form:
-    q(x_t | x_0) = Normal(sqrt(alpha_bar_t) x_0,
-                          (1-alpha_bar_t) I)
-    x_t = sqrt(alpha_bar_t) x_0 + sqrt(1-alpha_bar_t) epsilon
-
-Noise prediction loss:
-    L = E_{x0,epsilon,t,c} || epsilon - epsilon_theta(x_t, t, c) ||_2^2</code></pre>
+<p>Diffusion models learn to generate by reversing corruption. Start with a clean sample <span class="math-inline" data-tex="x_0">x_0</span>, such as a motion sequence or latent video. Add Gaussian noise over many steps until it becomes nearly pure noise. Train a network to predict the noise, the clean sample, or the score at each noise level. At inference, start from noise and iteratively denoise while conditioning on audio, text, image, pose, or landmarks.</p>
 <div class="math-display"><div class="math-note">Rendered diffusion objective</div>
 \[
 q(x_t\mid x_{t-1})=\mathcal N(\sqrt{1-\beta_t}\,x_{t-1},\beta_t I)
@@ -378,10 +262,6 @@ x_t=\sqrt{\bar\alpha_t}x_0+\sqrt{1-\bar\alpha_t}\epsilon
 L=\mathbb E_{x_0,\epsilon,t,c}\lVert \epsilon-\epsilon_\theta(x_t,t,c)\rVert_2^2
 \]</div>
 <p>Conditioning enters the denoiser. For text-to-motion, c is a text embedding. For audio-driven portrait animation, c may include audio features, source image features, face masks, landmarks, head pose, or reference frames. Classifier-free guidance trains the model sometimes with the condition dropped, then at inference pushes denoising toward the condition.</p>
-<pre><code>Classifier-free guidance:
-    eps_guided = eps_uncond + s * (eps_cond - eps_uncond)
-
-Large s means stronger condition adherence, but can reduce realism or diversity.</code></pre>
 <div class="math-display"><div class="math-note">Rendered classifier-free guidance</div>
 \[
 \epsilon_{\mathrm{guided}}=\epsilon_{\mathrm{uncond}}+s(\epsilon_{\mathrm{cond}}-\epsilon_{\mathrm{uncond}})
@@ -394,14 +274,7 @@ Large s means stronger condition adherence, but can reduce realism or diversity.
 <section class="chapter"><h2 id="ch13">13. Full-body motion from text and audio</h2>
 <p>The body-motion literature solves the same abstract problem with a different state vector. HumanML3D provides paired text and 3D human motion data, enabling models to learn p(motion | text). Motion Diffusion Model uses diffusion for human motion. T2M-GPT discretizes motion with a VQ-VAE and models motion tokens from text. MotionGPT pushes the analogy further: treat human motion as a foreign language that can be tokenized, modeled, and translated.</p>
 <p>A common body representation includes root velocity, root height, local joint positions, joint rotations, and foot contact labels. Foot contact is crucial because humans notice sliding. A model that predicts joint positions but ignores contact may produce feet that skate across the floor. This has an analogue in faces: lips can slide over teeth or mouth corners can drift if constraints are weak.</p>
-<pre><code>HumanML-style feature sketch per frame:
-    root angular velocity
-    root linear velocity in ground plane
-    root height
-    local joint positions
-    local joint rotations or 6D rotations
-    local joint velocities
-    binary foot contacts</code></pre>
+<div class="codecard"><div class="line">HumanML-style feature sketch per frame:</div><div class="line">    root angular velocity</div><div class="line">    root linear velocity in ground plane</div><div class="line">    root height</div><div class="line">    local joint positions</div><div class="line">    local joint rotations or <span class="math-inline" data-tex="6\mathrm{D}">6D</span> rotations</div><div class="line">    local joint velocities</div><div class="line">    binary foot contacts</div></div>
 <p>Music-to-dance systems such as EDGE condition body motion on audio. Music has beat, tempo, onset strength, rhythm, and style. Dance generation must align movement accents to musical structure while preserving physical plausibility. The equivalent in speech-driven faces is aligning mouth closures and openings to phonetic timing while preserving facial anatomy.</p>
 <p>Text-to-motion evaluation often uses retrieval-style metrics: do generated motions match text embeddings? It also uses diversity, multimodality, and physical plausibility measures. Lip-sync evaluation is stricter in time: an otherwise plausible mouth can be judged wrong if delayed by 120 ms. Body gestures tolerate looser alignment because language-to-gesture is semantically underdetermined.</p>
 <p>The cross-domain lesson is that representation determines learnability. Body motion benefits from skeleton kinematics and contacts. Faces benefit from landmarks, <span class="math-inline" data-tex="\mathrm{3DMMs}">3DMMs</span>, blendshapes, and mouth crops. Diffusion and transformers are general tools, but they only become effective when the state vector exposes the structure the loss cares about.</p>
@@ -410,14 +283,6 @@ Large s means stronger condition adherence, but can reduce realism or diversity.
 <p>A talking-head demo should not be evaluated by a single score. Good evaluation is multi-axis because the task is multi-objective. Lip-sync, visual quality, identity preservation, temporal stability, expression naturalness, head-pose realism, and controllability can move in opposite directions.</p>
 <p>Lip-sync metrics include learned sync confidence and distance from a SyncNet-like model. LSE-C and LSE-D, commonly used around Wav2Lip-style evaluation, measure confidence and distance in an audio-visual embedding space. They are useful but not absolute truth. Always pair them with human inspection, especially for out-of-domain languages, singing, profile views, or stylized faces.</p>
 <p>Geometry metrics compare predicted landmarks, vertices, or coefficients to pseudo-ground truth. Use mean absolute error, velocity error, acceleration error, and mouth-specific distances. Mouth aspect ratio can be a simple diagnostic: vertical lip opening should track vowels and closures. Landmark error alone may reward over-smoothed motion.</p>
-<pre><code>Mouth aspect ratio example:
-    MAR_t = vertical_lip_distance_t / mouth_width_t
-
-Delay estimate:
-    delay = argmax_tau corr(audio_energy_t, MAR_{t+tau})
-
-Jitter:
-    jitter = mean_t ||x_t - 2x_{t-1} + x_{t-2}||</code></pre>
 <div class="math-display"><div class="math-note">Rendered sync diagnostics</div>
 \[
 \operatorname{MAR}_t=\frac{\operatorname{vertical\_lip\_distance}_t}{\operatorname{mouth\_width}_t}
@@ -432,40 +297,14 @@ Jitter:
 </section>
 <section class="chapter"><h2 id="ch15">15. Build-your-own lab: data preparation</h2>
 <p>A practical speech-driven facial-motion dataset begins with videos containing visible faces and clean enough audio. LRS2 and LRS3-style corpora are popular because they contain in-the-wild speech video with natural variation. For a custom ExpressiveSync-like dataset, the first goal is not model architecture; it is reliable alignment and preprocessing.</p>
-<pre><code>Dataset preparation checklist:
-1. Collect videos with consent and appropriate rights.
-2. Extract audio at a fixed sample rate, e.g. 16 kHz.
-3. Decode video at a fixed frame rate, e.g. 25 or 30 fps.
-4. Detect face boxes and landmarks per frame.
-5. Track identity and reject cuts or detector failures.
-6. Align audio timestamps to video frame timestamps.
-7. Normalize landmarks or fit 3DMM coefficients.
-8. Split by speaker/identity, not random clips, for generalization tests.
-9. Store metadata: fps, sample rate, crop box, detector confidence, language, speaker.</code></pre>
+<div class="codecard"><div class="line">Dataset preparation checklist:</div><div class="line">1. Collect videos with consent and appropriate rights.</div><div class="line">2. Extract audio at a fixed sample rate, e.g. 16 kHz.</div><div class="line">3. Decode video at a fixed frame rate, e.g. 25 or 30 fps.</div><div class="line">4. Detect face boxes and landmarks per frame.</div><div class="line">5. Track identity and reject cuts or detector failures.</div><div class="line">6. Align audio timestamps to video frame timestamps.</div><div class="line">7. Normalize landmarks or fit <span class="math-inline" data-tex="\mathrm{3DMM}">3DMM</span> coefficients.</div><div class="line">8. Split by speaker/identity, not random clips, for generalization tests.</div><div class="line">9. Store metadata: fps, sample rate, crop box, detector confidence, language, speaker.</div></div>
 <p>Face cropping is not cosmetic. If the crop jitters, the model learns crop motion as facial motion. Use a smoothed bounding box or a canonical crop based on stable landmarks. Keep enough context for jaw and chin. For Wav2Lip-style training, mouth crops matter; for full portrait animation, shoulders and hair may matter.</p>
 <p>MediaPipe FaceLandmarker can produce dense landmarks and face blendshape-like outputs. Use detector confidence to filter frames. Plot landmark trajectories before training. If the training target has detector spikes, the model will either learn jitter or waste capacity averaging it away. A simple median filter may help for pseudo-labels, but do not over-smooth mouth closures.</p>
 <p>Audio alignment is a common silent bug. If audio extraction introduces an offset, the model learns delayed lips. Verify by plotting mouth opening against audio energy and by checking plosive closures visually. Train/validation splits must be identity-disjoint if you want to know whether the model generalizes to new people. Clip-level random splits can make results look much better than real deployment.</p>
-<pre><code>Recommended stored sample format:
-sample_id/
-    audio.wav
-    frames/000001.png ...
-    landmarks.npy        shape [T,K,2] or [T,K,3]
-    coeffs.npy           optional [T,D]
-    mel.npy              [M,B]
-    metadata.json        fps, sr, crop, source, split, offsets</code></pre>
+<div class="codecard"><div class="line">Recommended stored sample format:</div><div class="line">sample_id/</div><div class="line">    audio.wav</div><div class="line">    frames/000001.png ...</div><div class="line">    landmarks.npy        shape [T,K,2] or [T,K,3]</div><div class="line">    coeffs.npy           optional [T,D]</div><div class="line">    mel.npy              [M,B]</div><div class="line">    metadata.json        fps, sr, crop, source, split, offsets</div></div>
 </section>
 <section class="chapter"><h2 id="ch16">16. Build-your-own lab: training an Audio2MotionNet</h2>
 <p>An Audio2MotionNet-like model predicts a motion representation from speech. Start with landmarks or <span class="math-inline" data-tex="\mathrm{3DMM}">3DMM</span> expression coefficients, not pixels. The baseline should be intentionally simple so failures are interpretable. A strong baseline is an audio encoder plus temporal decoder predicting normalized mouth and face landmarks.</p>
-<pre><code>Baseline architecture:
-Audio input: log-mel windows or HuBERT/wav2vec features
-Audio encoder: 1D conv stack or transformer encoder
-Temporal model: transformer decoder, TCN, or bidirectional GRU
-Output head: linear layer to landmark/coeff vector per frame
-Loss: L1 position + velocity + acceleration + mouth-weighted loss
-
-Mouth-weighted loss:
-    L = sum_t sum_i w_i |x_hat_{t,i} - x_{t,i}|
-where w_i is larger for lips and jaw landmarks.</code></pre>
 <div class="math-display"><div class="math-note">Rendered Audio2MotionNet baseline</div>
 \[
 L=\sum_t\sum_i w_i\lvert \hat x_{t,i}-x_{t,i}\rvert,
@@ -473,32 +312,14 @@ L=\sum_t\sum_i w_i\lvert \hat x_{t,i}-x_{t,i}\rvert,
 \]</div>
 <p>Use teacher forcing only if the model is autoregressive. For non-autoregressive prediction, feed the whole audio sequence and predict all motion frames. Non-autoregressive is easier for offline generation and avoids exposure bias. Autoregressive is useful for streaming but must be trained with robustness to its own previous predictions.</p>
 <p>Batching variable-length videos requires masks. Do not let padded frames contribute to loss. Normalize features with statistics computed on the training set only. Save these statistics with the checkpoint. A common mistake is normalizing each clip independently, which removes meaningful amplitude differences such as expressive articulation.</p>
-<pre><code>Training loop skeleton:
-for batch in loader:
-    audio, target_motion, mask = batch
-    pred = model(audio, mask)
-    loss_pos = masked_L1(pred, target_motion, mask)
-    loss_vel = masked_L1(diff(pred), diff(target_motion), mask[:,1:])
-    loss_acc = masked_L1(diff2(pred), diff2(target_motion), mask[:,2:])
-    loss = loss_pos + 0.5*loss_vel + 0.2*loss_acc
-    loss.backward()
-    clip_grad_norm(model.parameters(), 1.0)
-    optimizer.step()</code></pre>
+<div class="codecard"><div class="line">Training loop skeleton:</div><div class="line">for batch in loader:</div><div class="line">    audio, target_motion, mask = batch</div><div class="line">    pred = model(audio, mask)</div><div class="line">    <span class="math-inline" data-tex="L_{\mathrm{pos}}">loss_pos</span> = masked_L1(pred, target_motion, mask)</div><div class="line">    <span class="math-inline" data-tex="L_{\mathrm{vel}}">loss_vel</span> = masked_L1(diff(pred), diff(target_motion), mask[:,1:])</div><div class="line">    <span class="math-inline" data-tex="L_{\mathrm{acc}}">loss_acc</span> = masked_L1(diff2(pred), diff2(target_motion), mask[:,2:])</div><div class="line">    loss = <span class="math-inline" data-tex="L_{\mathrm{pos}}">loss_pos</span> + 0.5*<span class="math-inline" data-tex="L_{\mathrm{vel}}">loss_vel</span> + 0.2*<span class="math-inline" data-tex="L_{\mathrm{acc}}">loss_acc</span></div><div class="line">    loss.backward()</div><div class="line">    clip_grad_norm(model.parameters(), 1.0)</div><div class="line">    optimizer.step()</div></div>
 <p>What should you plot every epoch? Plot predicted vs target mouth opening, lip corner x/y, jaw coefficient, head yaw, and loss separated by region. Render landmarks over a neutral face. Watch validation clips, not only training clips. Compute delay by cross-correlation between audio energy and mouth opening. If the model is consistently late, check feature window centering and timestamp alignment.</p>
 <p>Once the motion model works, connect a renderer. Keep the motion checkpoint frozen at first. If rendered video is bad but landmarks are good, the renderer is the problem. If landmarks are bad, a diffusion renderer will not magically fix sync; it may hide errors temporarily, but sync metrics and close viewing will expose them.</p>
 </section>
 <section class="chapter"><h2 id="ch17">17. Build-your-own lab: rendering and diffusion upgrades</h2>
 <p>The simplest renderer draws landmarks. The next renderer warps a source image. A stronger renderer uses a neural portrait animation network. The most expensive renderer uses diffusion. Each upgrade should be justified by a specific failure. Do not add diffusion because it is fashionable; add it because your current renderer cannot synthesize mouth interiors, handle pose changes, or produce high-frequency detail.</p>
 <p>For a diffusion upgrade, decide what is diffused. Diffusing full-resolution RGB video is expensive. Latent diffusion encodes frames into a VAE latent. Motion controls such as landmarks, <span class="math-inline" data-tex="\mathrm{3DMM}">3DMM</span> maps, masks, or pose images are concatenated or injected through cross-attention. Audio features condition temporal modules. Reference image features preserve identity.</p>
-<pre><code>Latent portrait diffusion sketch:
-I_ref -&gt; image encoder -&gt; identity/reference features
-motion_t -&gt; control encoder -&gt; spatial control maps
-audio -&gt; audio encoder -&gt; temporal condition
-z_T ~ Normal(0,I)
-for k = T ... 1:
-    eps = denoiser(z_k, timestep=k, ref_features, motion_control, audio_features)
-    z_{k-1} = scheduler_step(z_k, eps)
-I_hat = VAE_decoder(z_0)</code></pre>
+<div class="codecard"><div class="line">Latent portrait diffusion sketch:</div><div class="line"><span class="math-inline" data-tex="I_{\mathrm{ref}}">I_ref</span> -&gt; image encoder -&gt; identity/reference features</div><div class="line"><span class="math-inline" data-tex="\operatorname{motion}_t">motion_t</span> -&gt; control encoder -&gt; spatial control maps</div><div class="line">audio -&gt; audio encoder -&gt; temporal condition</div><div class="line"><span class="math-inline" data-tex="z_T">z_T</span> ~ Normal(0,I)</div><div class="line">for k = T ... 1:</div><div class="line">    eps = denoiser(<span class="math-inline" data-tex="z_k">z_k</span>, timestep=k, ref_features, motion_control, audio_features)</div><div class="line"> <span class="math-inline" data-tex="z_{k-1}">z_{k-1}</span> = scheduler_step(<span class="math-inline" data-tex="z_k">z_k</span>, eps)</div><div class="line">I_hat = VAE_decoder(<span class="math-inline" data-tex="z_0">z_0</span>)</div></div>
 <p>Temporal consistency requires explicit design. Options include 3D convolutions over time, temporal attention, optical-flow consistency losses, recurrent states, or generating clips rather than frames. If frames are generated independently, flicker is likely. If clips are too short, boundary artifacts appear. Overlap-add generation with latent blending can reduce seams.</p>
 <p>A staged training plan is safer than end-to-end everything. Stage 1: train or adopt motion extraction. Stage 2: train audio-to-motion. Stage 3: train renderer conditioned on ground-truth motion. Stage 4: train renderer on predicted motion to handle prediction noise. Stage 5: add sync/perceptual/adversarial fine-tuning. This isolates failures and prevents a giant model from learning shortcuts.</p>
 <p>Common failure modes and fixes: delayed lips indicate alignment or sync-loss weakness; jitter indicates detector noise or missing temporal loss; frozen upper face indicates loss dominated by mouth or insufficient expression labels; identity drift indicates weak reference conditioning; teeth artifacts indicate missing training diversity or renderer bottleneck; head bobbing at phoneme rate indicates audio features leaking into pose without a low-frequency prior.</p>
@@ -520,14 +341,7 @@ I_hat = VAE_decoder(z_0)</code></pre>
 <section class="chapter"><h2 id="ch19">19. Failure modes as first-principles diagnostics</h2>
 <p>A model failure is usually a violated assumption. If lips are late, the assumed alignment between audio frames and video frames is wrong or the objective tolerates delay. If lips are mushy, the model is minimizing an average under uncertainty. If the identity changes, motion and identity are entangled. If the video flickers, frames are conditionally plausible but temporally independent. If head pose jitters with phonemes, the representation lets high-frequency speech drive a low-frequency control.</p>
 <p>Diagnose from representation upward. First inspect targets: are landmarks clean, coefficients plausible, crops stable, audio aligned? Then inspect model outputs before rendering. Then inspect rendered frames. Do not debug a renderer by changing the audio model until you have watched predicted landmarks. Do not debug diffusion guidance until you have verified motion controls.</p>
-<pre><code>Symptom -&gt; likely cause -&gt; first check
-Delayed mouth -&gt; timestamp offset -&gt; plot audio energy vs mouth opening
-Jitter -&gt; noisy labels or no acceleration loss -&gt; plot second derivatives
-Average mouth -&gt; L2 under multimodality -&gt; add sync/style/generative objective
-Frozen face -&gt; loss imbalance -&gt; separate mouth, brow, head metrics
-Identity drift -&gt; weak reference constraint -&gt; identity embedding over time
-Teeth hallucination -&gt; renderer prior gap -&gt; inspect open-mouth training examples
-Foot sliding -&gt; missing contact/physics -&gt; plot foot velocity during contact</code></pre>
+<div class="codecard"><div class="line">Symptom -&gt; likely cause -&gt; first check</div><div class="line">Delayed mouth -&gt; timestamp offset -&gt; plot audio energy vs mouth opening</div><div class="line">Jitter -&gt; noisy labels or no acceleration loss -&gt; plot second derivatives</div><div class="line">Average mouth -&gt; L2 under multimodality -&gt; add sync/style/generative objective</div><div class="line">Frozen face -&gt; loss imbalance -&gt; separate mouth, brow, head metrics</div><div class="line">Identity drift -&gt; weak reference constraint -&gt; identity embedding over time</div><div class="line">Teeth hallucination -&gt; renderer prior gap -&gt; inspect open-mouth training examples</div><div class="line">Foot sliding -&gt; missing contact/physics -&gt; plot foot velocity during contact</div></div>
 <p>The deepest diagnostic is frequency. Lips have high-frequency components tied to phonemes. Head motion is lower frequency. Blinks are sparse events. Brow motion follows prosody and emotion. Body root motion obeys inertia and contact. If every output channel has the same temporal spectrum, the model has not learned the physics of the representation; it has learned a generic temporal texture.</p>
 <p>Good systems encode these biases. They weight mouth landmarks differently from cheeks. They low-pass head pose. They use blink priors. They model contacts. They condition expression on prosody, not only phoneme identity. They train renderers on predicted controls, not only perfect controls. They evaluate across identities and domains.</p>
 </section>
@@ -538,22 +352,6 @@ Foot sliding -&gt; missing contact/physics -&gt; plot foot velocity during conta
 <p>For practical work, keep one rule: never let pixels hide motion bugs. Build the motion representation, plot it, evaluate it, and only then make it beautiful. A beautiful wrong mouth is still wrong. A clean motion model gives every renderer, including diffusion, a better chance to succeed.</p>
 </section>
 <section class="chapter"><h2 id="appa">Appendix A. Equation glossary</h2>
-<pre><code>Sequence:             x_1:T = (x_1, ..., x_T)
-Conditional model:    p(x_1:T | c)
-Autoregressive:       p(x_1:T|c)=prod_t p(x_t|x_&lt;t,c)
-Velocity:             v_t = x_t - x_{t-1}
-Acceleration:         a_t = x_t - 2x_{t-1} + x_{t-2}
-L1:                   sum_i |x_i-y_i|
-L2:                   sum_i (x_i-y_i)^2
-Attention:            softmax(QK^T/sqrt(d))V
-InfoNCE:              -log exp(sim(pos)/tau)/sum exp(sim(all)/tau)
-3DMM shape:           S = S_bar + B_id alpha + B_exp delta
-Projection:           u=f_x X/Z + c_x, v=f_y Y/Z + c_y
-VAE ELBO loss:        recon + KL(q(z|x,c)||p(z|c))
-VQ assignment:        nearest codebook vector e_k
-Diffusion forward:    x_t=sqrt(alpha_bar_t)x_0+sqrt(1-alpha_bar_t)eps
-Diffusion loss:       ||eps - eps_theta(x_t,t,c)||^2
-CFG:                  eps_u + s(eps_c-eps_u)</code></pre>
 <div class="math-display"><div class="math-note">Rendered equation glossary</div>
 \[
 \begin{gathered}
