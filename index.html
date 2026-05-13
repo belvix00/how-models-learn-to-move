@@ -1,9 +1,28 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>How Models Learn to Move</title><style>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>How Models Learn to Move</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js"></script>
+<script>
+window.addEventListener('load', function () {
+  if (window.renderMathInElement) {
+    window.renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '\\[', right: '\\]', display: true},
+        {left: '\\(', right: '\\)', display: false}
+      ],
+      throwOnError: false,
+      ignoredTags: ['script','noscript','style','textarea','pre','code']
+    });
+  }
+});
+</script>
+<style>
 :root{--bg:#f8f4ec;--paper:#fffdf8;--ink:#1e1b18;--muted:#6e6258;--accent:#7c3f20;--accent2:#1f5f68;--line:#e5d9c8;--code:#f1eadf;--shadow:0 18px 50px rgba(50,35,20,.12)}
 *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:linear-gradient(120deg,#f8f4ec,#efe6d8);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.68;font-size:18px}
-.container{max-width:1040px;margin:0 auto;padding:36px 22px 80px}.book{background:var(--paper);box-shadow:var(--shadow);border:1px solid var(--line);padding:56px 70px;border-radius:18px}.title{text-align:center;border-bottom:2px solid var(--line);padding-bottom:28px;margin-bottom:28px}.kicker{font:700 13px/1.2 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--accent2)}h1{font-size:56px;line-height:1.02;margin:14px 0;color:#24160f} .subtitle{font-size:22px;color:var(--muted);max-width:780px;margin:0 auto}.meta{margin-top:22px;color:var(--muted);font-size:15px;font-family:system-ui,sans-serif}nav.toc{background:#fbf7ef;border:1px solid var(--line);border-radius:14px;padding:22px 28px;margin:28px 0 44px}nav.toc h2{margin-top:0;border:0;padding:0}nav.toc ol{columns:2;column-gap:44px;padding-left:24px}nav.toc li{break-inside:avoid;margin:4px 0}a{color:var(--accent2);text-decoration:none;border-bottom:1px solid rgba(31,95,104,.28)}a:hover{border-bottom-color:var(--accent2)}h2{font-size:34px;line-height:1.15;margin:58px 0 18px;padding-top:18px;border-top:1px solid var(--line);color:#2b1a12}h3{font-size:24px;color:var(--accent);margin-top:34px}p{margin:0 0 18px}.chapter p:first-of-type::first-letter{font-size:260%;float:left;line-height:.9;padding-right:7px;color:var(--accent)}pre{background:var(--code);border:1px solid #decfb9;border-left:5px solid var(--accent2);border-radius:10px;padding:16px 18px;overflow-x:auto;margin:22px 0;font-size:14.5px;line-height:1.45}code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.callout{background:#eef7f7;border:1px solid #cde4e2;border-left:5px solid var(--accent2);padding:16px 18px;border-radius:10px;margin:24px 0;font-family:system-ui,sans-serif;font-size:16px}ul,ol{padding-left:28px}.bibliography li{margin-bottom:10px}.diagram{display:block;margin:24px auto;max-width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff}.small{font-size:14px;color:var(--muted);font-family:system-ui,sans-serif}.footer{margin-top:50px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:14px;font-family:system-ui,sans-serif}@media(max-width:760px){body{font-size:17px}.container{padding:0}.book{border-radius:0;padding:34px 22px}h1{font-size:40px}nav.toc ol{columns:1}h2{font-size:28px}}@media print{body{background:white;font-size:12pt}.container{padding:0}.book{box-shadow:none;border:0;padding:0}nav.toc{break-after:page}h2{break-after:avoid}pre{white-space:pre-wrap}a{color:inherit;border:0}.chapter{break-inside:auto}}
-</style></head><body><main class="container"><article class="book"><header class="title"><div class="kicker">Offline technical book</div><h1>How Models Learn to Move</h1><p class="subtitle">Speech-driven facial motion, lip-sync, talking heads, landmarks, 3D morphable models, diffusion, and the math of learning temporal behavior from first principles.</p><div class="meta">Self-contained HTML/CSS • no external resources • generated for offline reading</div></header><svg class="diagram" viewBox="0 0 900 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pipeline diagram from condition to motion to rendering"><style>.b{fill:#fff8ee;stroke:#7c3f20;stroke-width:2}.t{font:18px system-ui,sans-serif;fill:#1e1b18}.s{font:14px system-ui,sans-serif;fill:#6e6258}.a{stroke:#1f5f68;stroke-width:3;marker-end:url(#m)}</style><defs><marker id="m" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#1f5f68"/></marker></defs><rect class="b" x="25" y="45" width="160" height="90" rx="14"/><text class="t" x="105" y="82" text-anchor="middle">Condition</text><text class="s" x="105" y="109" text-anchor="middle">audio / text / image</text><line class="a" x1="190" y1="90" x2="275" y2="90"/><rect class="b" x="280" y="45" width="165" height="90" rx="14"/><text class="t" x="362" y="82" text-anchor="middle">Motion model</text><text class="s" x="362" y="109" text-anchor="middle">time + objectives</text><line class="a" x1="450" y1="90" x2="535" y2="90"/><rect class="b" x="540" y="45" width="160" height="90" rx="14"/><text class="t" x="620" y="82" text-anchor="middle">Representation</text><text class="s" x="620" y="109" text-anchor="middle">landmarks / 3DMM</text><line class="a" x1="705" y1="90" x2="790" y2="90"/><rect class="b" x="795" y="45" width="80" height="90" rx="14"/><text class="t" x="835" y="82" text-anchor="middle">Video</text><text class="s" x="835" y="109" text-anchor="middle">render</text></svg><nav class="toc"><h2>Contents</h2><ol><li><a href="#preface">Preface: the question behind every moving model</a></li>
+.container{max-width:1040px;margin:0 auto;padding:36px 22px 80px}.book{background:var(--paper);box-shadow:var(--shadow);border:1px solid var(--line);padding:56px 70px;border-radius:18px}.title{text-align:center;border-bottom:2px solid var(--line);padding-bottom:28px;margin-bottom:28px}.kicker{font:700 13px/1.2 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--accent2)}h1{font-size:56px;line-height:1.02;margin:14px 0;color:#24160f} .subtitle{font-size:22px;color:var(--muted);max-width:780px;margin:0 auto}.meta{margin-top:22px;color:var(--muted);font-size:15px;font-family:system-ui,sans-serif}nav.toc{background:#fbf7ef;border:1px solid var(--line);border-radius:14px;padding:22px 28px;margin:28px 0 44px}nav.toc h2{margin-top:0;border:0;padding:0}nav.toc ol{columns:2;column-gap:44px;padding-left:24px}nav.toc li{break-inside:avoid;margin:4px 0}a{color:var(--accent2);text-decoration:none;border-bottom:1px solid rgba(31,95,104,.28)}a:hover{border-bottom-color:var(--accent2)}h2{font-size:34px;line-height:1.15;margin:58px 0 18px;padding-top:18px;border-top:1px solid var(--line);color:#2b1a12}h3{font-size:24px;color:var(--accent);margin-top:34px}p{margin:0 0 18px}.chapter p:first-of-type::first-letter{font-size:260%;float:left;line-height:.9;padding-right:7px;color:var(--accent)}pre{background:var(--code);border:1px solid #decfb9;border-left:5px solid var(--accent2);border-radius:10px;padding:16px 18px;overflow-x:auto;margin:22px 0;font-size:14.5px;line-height:1.45}code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.math-display{background:#fffaf2;border:1px solid #eadcc9;border-left:5px solid var(--accent);border-radius:12px;padding:18px 20px;margin:22px 0;overflow-x:auto;font-size:1.05em}.math-note{font:600 13px/1.2 system-ui,sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}.katex-display{margin:.35em 0}.math-display .small{margin-top:8px}.callout{background:#eef7f7;border:1px solid #cde4e2;border-left:5px solid var(--accent2);padding:16px 18px;border-radius:10px;margin:24px 0;font-family:system-ui,sans-serif;font-size:16px}ul,ol{padding-left:28px}.bibliography li{margin-bottom:10px}.diagram{display:block;margin:24px auto;max-width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff}.small{font-size:14px;color:var(--muted);font-family:system-ui,sans-serif}.footer{margin-top:50px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:14px;font-family:system-ui,sans-serif}@media(max-width:760px){body{font-size:17px}.container{padding:0}.book{border-radius:0;padding:34px 22px}h1{font-size:40px}nav.toc ol{columns:1}h2{font-size:28px}}@media print{body{background:white;font-size:12pt}.container{padding:0}.book{box-shadow:none;border:0;padding:0}nav.toc{break-after:page}h2{break-after:avoid}pre{white-space:pre-wrap}a{color:inherit;border:0}.chapter{break-inside:auto}}
+</style></head><body><main class="container"><article class="book"><header class="title"><div class="kicker">Offline technical book</div><h1>How Models Learn to Move</h1><p class="subtitle">Speech-driven facial motion, lip-sync, talking heads, landmarks, 3D morphable models, diffusion, and the math of learning temporal behavior from first principles.</p><div class="meta">HTML/CSS book • KaTeX-rendered equations • generated for reading</div><div class="callout"><strong>Math rendering.</strong> KaTeX now renders the main mathematical displays in the web version.</div></header><svg class="diagram" viewBox="0 0 900 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pipeline diagram from condition to motion to rendering"><style>.b{fill:#fff8ee;stroke:#7c3f20;stroke-width:2}.t{font:18px system-ui,sans-serif;fill:#1e1b18}.s{font:14px system-ui,sans-serif;fill:#6e6258}.a{stroke:#1f5f68;stroke-width:3;marker-end:url(#m)}</style><defs><marker id="m" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#1f5f68"/></marker></defs><rect class="b" x="25" y="45" width="160" height="90" rx="14"/><text class="t" x="105" y="82" text-anchor="middle">Condition</text><text class="s" x="105" y="109" text-anchor="middle">audio / text / image</text><line class="a" x1="190" y1="90" x2="275" y2="90"/><rect class="b" x="280" y="45" width="165" height="90" rx="14"/><text class="t" x="362" y="82" text-anchor="middle">Motion model</text><text class="s" x="362" y="109" text-anchor="middle">time + objectives</text><line class="a" x1="450" y1="90" x2="535" y2="90"/><rect class="b" x="540" y="45" width="160" height="90" rx="14"/><text class="t" x="620" y="82" text-anchor="middle">Representation</text><text class="s" x="620" y="109" text-anchor="middle">landmarks / 3DMM</text><line class="a" x1="705" y1="90" x2="790" y2="90"/><rect class="b" x="795" y="45" width="80" height="90" rx="14"/><text class="t" x="835" y="82" text-anchor="middle">Video</text><text class="s" x="835" y="109" text-anchor="middle">render</text></svg><nav class="toc"><h2>Contents</h2><ol><li><a href="#preface">Preface: the question behind every moving model</a></li>
 <li><a href="#ch1">1. Motion as a sequence of states</a></li>
 <li><a href="#ch2">2. Audio, video, and text as conditioning signals</a></li>
 <li><a href="#ch3">3. The smallest moving model: predicting the next point</a></li>
@@ -29,9 +48,9 @@
 
 <p>This book is about a simple sentence that hides a hard technical problem: a model learns to move. In speech-driven facial animation, the input may be a waveform and a still portrait, and the desired output may be a video in which lips, jaw, cheeks, eyes, head pose, and expression evolve plausibly over time. In text-to-motion, the input may be “a person walks forward, turns, and waves”, and the output is a sequence of body joint rotations. In music-to-dance, the input is rhythm and melody; the output is coordinated full-body motion. All of these tasks are sequence-to-sequence learning under uncertainty.</p>
 <p>The core claim of the book is that movement is not a single object. It is a representation, an objective, an architecture, a dataset, and a renderer tied together by time. A landmark model learns trajectories of points. A 3D morphable model learns coefficients of a face basis. A neural renderer learns pixels conditioned on motion controls. A diffusion model learns how to denoise a corrupted motion or video sample while obeying audio, text, or image conditions. These are different surfaces of the same problem: estimate a distribution over temporally coherent states.</p>
-<p>I wrote this as a self-contained offline HTML book. There are no external fonts, scripts, image files, or MathJax dependencies. Equations are written directly in text blocks so the file remains readable in any browser, on a phone, or when printed. The emphasis is speech-driven facial motion, lip-sync, talking heads, landmarks, 3DMMs, and diffusion, but the same first-principles machinery carries into body motion and dance.</p>
+<p>I wrote this as a self-contained offline HTML book. The web version uses KaTeX to render equations cleanly. The equations are also written in simple notation nearby where helpful, so the file remains readable on a phone or when printed. The emphasis is speech-driven facial motion, lip-sync, talking heads, landmarks, 3DMMs, and diffusion, but the same first-principles machinery carries into body motion and dance.</p>
 <p>The notes behind this book were grounded by downloading and extracting text from a representative set of papers: LipNet, SyncNet, Wav2Lip, MakeItTalk, FaceFormer, CodeTalker, SadTalker, MDM, HumanML3D, T2M-GPT, MotionGPT, EDGE, AniPortrait, Hallo, EMO, and LivePortrait. Some newer systems have rapidly changing implementations and project pages; where exact engineering details are not explicit in an accessible paper, I describe the principle and mark the boundary between paper fact and synthesis.</p>
-<div class="callout"><strong>Reading path.</strong> If you want implementation value, read chapters 1–8, then the lab chapters 15–17. If you want theory, read chapters 2–6 and appendices A–C. If you want current talking-head systems, read chapters 8–13.</div>
+<div class="callout"><strong>Reading path.</strong> If you want implementation value, read chapters 1–8, then the lab chapters 15–17. If you want theory, read chapters 2–6 and Appendix A. If you want current talking-head systems, read chapters 8–13.</div>
 
 </section>
 <section class="chapter"><h2 id="ch1">1. Motion as a sequence of states</h2>
@@ -49,6 +68,15 @@ Latent video:    z_t in R^(h*w*c)      compressed VAE latent frame</code></pre>
 Velocity loss:      L_vel = sum_t ||(x_t-x_{t-1}) - (y_t-y_{t-1})||_1
 Acceleration loss:  L_acc = sum_t ||(x_t-2x_{t-1}+x_{t-2}) - (y_t-2y_{t-1}+y_{t-2})||_1
 Smoothness prior:   L_smooth = sum_t ||x_t - 2x_{t-1} + x_{t-2}||_2^2</code></pre>
+<div class="math-display"><div class="math-note">Rendered losses</div>
+\[
+\begin{aligned}
+L_{\mathrm{pos}} &= \sum_t \lVert x_t-y_t\rVert_1 \\
+L_{\mathrm{vel}} &= \sum_t \lVert (x_t-x_{t-1})-(y_t-y_{t-1})\rVert_1 \\
+L_{\mathrm{acc}} &= \sum_t \lVert (x_t-2x_{t-1}+x_{t-2})-(y_t-2y_{t-1}+y_{t-2})\rVert_1 \\
+L_{\mathrm{smooth}} &= \sum_t \lVert x_t-2x_{t-1}+x_{t-2}\rVert_2^2
+\end{aligned}
+\]</div>
 <p>The first-principles view is probabilistic. Given a conditioning signal c, such as audio, text, a source portrait, or previous frames, the model should represent p(x_{1:T} | c). Deterministic models learn a point estimate f_theta(c). Generative models learn a distribution. This distinction matters because motion is one-to-many. The same sentence can be spoken with calm lips or exaggerated articulation; the same beat can be danced with different style; the same text can produce many valid gestures.</p>
 <p>A moving model therefore needs four contracts. A representation contract defines x_t. A temporal contract defines how x_t relates to neighbors. A conditioning contract defines what information arrives from audio, text, image, or video. A rendering contract defines how motion becomes visible. Most failures occur when one contract is mismatched: a model predicts mouth landmarks at 25 fps from audio features at 50 Hz; the renderer cannot handle teeth; identity leaks into expression; or the loss rewards average mouth shapes instead of sharp phoneme closures.</p>
 
@@ -62,6 +90,15 @@ STFT:              S(m, k) = sum_n a[n] w[n-mH] exp(-i 2*pi*k*n/N)
 Mel energy:        M(m, b) = sum_k mel_filter_b(k) |S(m,k)|^2
 Log-mel:           e(m,b) = log(M(m,b) + epsilon)
 Condition window:  c_t = e[m(t)-r : m(t)+r, :]</code></pre>
+<div class="math-display"><div class="math-note">Rendered audio features</div>
+\[
+\begin{aligned}
+S(m,k) &= \sum_n a[n]w[n-mH]e^{-i2\pi kn/N} \\
+M(m,b) &= \sum_k \operatorname{mel}_b(k)\lvert S(m,k)\rvert^2 \\
+e(m,b) &= \log(M(m,b)+\epsilon) \\
+c_t &= e[m(t)-r:m(t)+r,:]
+\end{aligned}
+\]</div>
 <p>Video is both target and condition. In self-reconstruction tasks, a system may take a reference image I_ref and audio A, then produce frames I_{1:T}. The reference image supplies identity, texture, lighting, hair, and background. The audio supplies motion timing. Some methods also take a driving video, landmarks, depth, or pose sequence. The harder the target photorealism, the more the model needs a representation that separates identity from motion.</p>
 <p>Text controls motion differently. Text has sparse semantic events: walk, turn, sit, wave, shrug. A text-to-motion model maps language embeddings to body motion tokens or continuous joint sequences. There is no frame-exact alignment unless timestamps are given. Contrast this with lip-sync, where a bilabial closure for /p/, /b/, or /m/ must occur within a narrow audio-video window. This difference explains why lip-sync uses sync discriminators and local audio windows, while text-to-motion often uses sequence-level generative objectives and retrieval metrics.</p>
 <p>Conditioning can be early, late, or cross-attentive. Early fusion concatenates audio features to the input at every time step. Late fusion encodes audio and motion separately, then merges hidden states. Cross-attention lets motion queries attend to audio keys and values, so each predicted frame can select relevant acoustic context. Modern transformer models favor cross-attention because coarticulation is not perfectly local: a current mouth shape depends on past and future phonemes.</p>
@@ -70,6 +107,13 @@ Condition window:  c_t = e[m(t)-r : m(t)+r, :]</code></pre>
 Motion queries:       Q = W_q h_motion_t
 Audio keys/values:    K = W_k h_audio_m,  V = W_v h_audio_m
 Cross-attention says: for this output frame, which audio moments matter?</code></pre>
+<div class="math-display"><div class="math-note">Rendered cross-attention</div>
+\[
+\operatorname{Attention}(Q,K,V)=\operatorname{softmax}\left(\frac{QK^{\top}}{\sqrt d}\right)V
+\]
+\[
+Q=W_qh^{\mathrm{motion}}_t,\qquad K=W_kh^{\mathrm{audio}}_m,\qquad V=W_vh^{\mathrm{audio}}_m
+\]</div>
 <p>Text and audio can also be style conditions. A speaker identity embedding can control articulation amplitude. An emotion label can bias brow, cheek, and head motion. A reference clip can supply a latent style vector. The danger is leakage: if a model uses identity embedding to memorize training speakers, it may fail on new faces. Good systems distinguish content, identity, pose, expression, and style even when the dataset entangles them.</p>
 
 </section>
@@ -85,6 +129,17 @@ Deterministic version:
 Gaussian likelihood:
     p(x_t | x_&lt;t,c) = Normal(mu_theta(h_t), Sigma_theta(h_t))
     L_NLL = sum_t [0.5 (y_t-mu_t)^T Sigma_t^-1 (y_t-mu_t) + 0.5 log |Sigma_t|]</code></pre>
+<div class="math-display"><div class="math-note">Rendered autoregressive likelihood</div>
+\[
+p(x_{1:T}\mid c)=\prod_{t=1}^{T}p(x_t\mid x_{&lt;t},c)
+\]
+\[
+\begin{aligned}
+h_t &= \operatorname{RNN}(h_{t-1},x_{t-1},c_t),\qquad x_t=Wh_t+b \\
+p(x_t\mid x_{&lt;t},c) &= \mathcal N(\mu_\theta(h_t),\Sigma_\theta(h_t)) \\
+L_{\mathrm{NLL}} &= \sum_t \left[\tfrac12(y_t-\mu_t)^\top\Sigma_t^{-1}(y_t-\mu_t)+\tfrac12\log\lvert\Sigma_t\rvert\right]
+\end{aligned}
+\]</div>
 <p>If we train with mean squared error, the optimal prediction under uncertainty is the conditional mean. This is mathematically correct and visually dangerous. When multiple futures are valid, averaging them produces mush: lips half-open, gestures too small, head motion damped. L1 loss gives medians and is often sharper, but it is still a point estimate. Generative models exist because motion is multimodal.</p>
 <p>Teacher forcing trains an autoregressive model by feeding ground-truth previous frames during training. At inference it feeds its own predictions. This mismatch causes exposure bias: small errors accumulate because the model has never learned to recover from its own mistakes. Scheduled sampling, noise injection, sequence-level training, diffusion, and non-autoregressive models are attempts to reduce this gap.</p>
 <p>Non-autoregressive models predict the whole sequence at once: x_{1:T} = f_theta(c). They are faster and can use future context, which is useful for offline talking-head generation. But they may lack the causal discipline needed for streaming. Many practical systems are hybrid: an encoder sees the full audio; a decoder predicts frame-level motion; a temporal smoother or renderer enforces continuity.</p>
@@ -114,6 +169,17 @@ Pose and projection:
 
 Weak perspective simplification:
     [u, v]^T = s * Pi(R X + tau), where Pi drops z</code></pre>
+<div class="math-display"><div class="math-note">Rendered 3DMM and projection</div>
+\[
+\begin{aligned}
+S(\alpha,\delta)&=\bar S+B_{\mathrm{id}}\alpha+B_{\mathrm{exp}}\delta \\
+T(\beta)&=\bar T+B_{\mathrm{tex}}\beta \\
+X_{\mathrm{cam}}&=RX+\tau \\
+u&=f_x\frac{X_{\mathrm{cam},x}}{X_{\mathrm{cam},z}}+c_x,\qquad
+v=f_y\frac{X_{\mathrm{cam},y}}{X_{\mathrm{cam},z}}+c_y \\
+[u,v]^\top&=s\,\Pi(RX+\tau)
+\end{aligned}
+\]</div>
 <p>Rotations require care. Euler angles are intuitive but discontinuous and order-dependent. Rotation matrices are stable but overparameterized. Quaternions avoid gimbal lock but have a sign ambiguity: q and -q represent the same rotation. Continuous 6D rotation representations use the first two columns of a rotation matrix and orthonormalize them. Body-motion papers often use 6D rotations because neural networks regress them smoothly.</p>
 <pre><code>6D rotation recovery:
     a = r_1 / ||r_1||
@@ -158,6 +224,14 @@ Binary sync loss:
 
 InfoNCE variant for batch i:
     L_i = - log exp(sim(a_i,v_i)/tau) / sum_j exp(sim(a_i,v_j)/tau)</code></pre>
+<div class="math-display"><div class="math-note">Rendered sync losses</div>
+\[
+s=\frac{e_a^{\top}e_v}{\lVert e_a\rVert\lVert e_v\rVert},\qquad
+L_{\mathrm{sync}}=-y\log\sigma(s)-(1-y)\log(1-\sigma(s))
+\]
+\[
+L_i=-\log\frac{\exp(\operatorname{sim}(a_i,v_i)/\tau)}{\sum_j\exp(\operatorname{sim}(a_i,v_j)/\tau)}
+\]</div>
 <p>Perceptual losses compare deep features from a frozen network instead of raw pixels. They encourage semantic similarity and texture plausibility. Identity losses compare face-recognition embeddings between generated and source identity. Adversarial losses train a discriminator to distinguish real from generated frames or clips. A temporal discriminator judges motion realism across consecutive frames. These losses are powerful but can hide failure: a video may look plausible but not match the requested words.</p>
 <p>Regularization controls what the model is allowed to use. A disentanglement objective may penalize audio content leaking into identity code. A pose prior may keep head rotations plausible. A KL term in a VAE keeps latents near a simple distribution. A diffusion noise-prediction loss regularizes by training across noise scales. The art is balancing losses so the model cannot win by ignoring the hard condition.</p>
 
@@ -171,6 +245,13 @@ L = E_{z ~ q_phi(z|x,c)}[- log p_theta(x|z,c)]
 
 Reparameterization:
     z = mu_phi(x,c) + sigma_phi(x,c) * epsilon, epsilon ~ Normal(0,I)</code></pre>
+<div class="math-display"><div class="math-note">Rendered conditional VAE</div>
+\[
+\mathcal L_{\mathrm{VAE}}=\mathbb E_{z\sim q_\phi(z\mid x,c)}[-\log p_\theta(x\mid z,c)]+\beta D_{\mathrm{KL}}(q_\phi(z\mid x,c)\Vert p(z\mid c))
+\]
+\[
+z=\mu_\phi(x,c)+\sigma_\phi(x,c)\odot\epsilon,\qquad \epsilon\sim\mathcal N(0,I)
+\]</div>
 <p>The KL term prevents the latent space from becoming arbitrary memorization. If beta is too high, the decoder ignores z and outputs average motion; if too low, sampling becomes poor. Conditional VAEs have been used for speech-driven gesture and facial animation because style and expression variation are real, not noise.</p>
 <p>Discrete tokens are another way to structure motion. A vector-quantized VAE learns a codebook of motion primitives. The encoder maps motion frames or clips to continuous vectors; each vector is replaced by its nearest codebook entry. A transformer can then model motion as a language of discrete codes. This strategy appears in text-to-motion systems such as T2M-GPT and MotionGPT-style framing: first compress motion into tokens, then learn token sequences conditioned on text.</p>
 <pre><code>VQ assignment:
@@ -303,11 +384,27 @@ Closed form:
 
 Noise prediction loss:
     L = E_{x0,epsilon,t,c} || epsilon - epsilon_theta(x_t, t, c) ||_2^2</code></pre>
+<div class="math-display"><div class="math-note">Rendered diffusion objective</div>
+\[
+q(x_t\mid x_{t-1})=\mathcal N(\sqrt{1-\beta_t}\,x_{t-1},\beta_t I)
+\]
+\[
+q(x_t\mid x_0)=\mathcal N(\sqrt{\bar\alpha_t}\,x_0,(1-\bar\alpha_t)I),\qquad
+x_t=\sqrt{\bar\alpha_t}x_0+\sqrt{1-\bar\alpha_t}\epsilon
+\]
+\[
+L=\mathbb E_{x_0,\epsilon,t,c}\lVert \epsilon-\epsilon_\theta(x_t,t,c)\rVert_2^2
+\]</div>
 <p>Conditioning enters the denoiser. For text-to-motion, c is a text embedding. For audio-driven portrait animation, c may include audio features, source image features, face masks, landmarks, head pose, or reference frames. Classifier-free guidance trains the model sometimes with the condition dropped, then at inference pushes denoising toward the condition.</p>
 <pre><code>Classifier-free guidance:
     eps_guided = eps_uncond + s * (eps_cond - eps_uncond)
 
 Large s means stronger condition adherence, but can reduce realism or diversity.</code></pre>
+<div class="math-display"><div class="math-note">Rendered classifier-free guidance</div>
+\[
+\epsilon_{\mathrm{guided}}=\epsilon_{\mathrm{uncond}}+s(\epsilon_{\mathrm{cond}}-\epsilon_{\mathrm{uncond}})
+\]
+<p class="small">Larger \(s\) means stronger condition adherence, but can reduce realism or diversity.</p></div>
 <p>Motion Diffusion Model (MDM) applies diffusion to human motion generation. It frames motion as a sequence and uses transformer-style denoising conditioned on text or action. The key lesson for facial motion is that diffusion can represent multiple plausible futures rather than averaging them. It can generate diverse gestures, poses, and styles from the same condition.</p>
 <p>Portrait diffusion systems such as LatentSync, EMO, Hallo, AniPortrait, and related audio-driven methods use diffusion or diffusion-like generative priors for high-fidelity talking or singing portraits. Their details differ: some condition on audio embeddings and reference images; some use hierarchical audio-to-visual modules; some use intermediate mesh, pose, or landmark controls; some animate a portrait with a video diffusion backbone. LatentSync is especially useful as a design lesson because it frames lip synchronization as an audio-conditioned latent diffusion problem that still needs an explicit sync expert: beautiful latent denoising alone does not guarantee phoneme-accurate mouth timing. The shared principle is conditional denoising in an image or latent video space, often with temporal modules to maintain consistency.</p>
 <p>Diffusion has costs. Sampling many denoising steps is slow. Video diffusion is memory-intensive. Temporal consistency is not automatic: independent frame denoising flickers. Strong audio conditioning may overfit lip motion while under-modeling head pose. Weak conditioning gives beautiful but unsynced videos. For lip-sync, diffusion models often still need explicit sync losses, audio cross-attention, or post-hoc sync experts.</p>
@@ -343,6 +440,14 @@ Delay estimate:
 
 Jitter:
     jitter = mean_t ||x_t - 2x_{t-1} + x_{t-2}||</code></pre>
+<div class="math-display"><div class="math-note">Rendered sync diagnostics</div>
+\[
+\operatorname{MAR}_t=\frac{\operatorname{vertical\_lip\_distance}_t}{\operatorname{mouth\_width}_t}
+\]
+\[
+\operatorname{delay}=\arg\max_\tau\operatorname{corr}(\operatorname{audio\_energy}_t,\operatorname{MAR}_{t+\tau}),\qquad
+\operatorname{jitter}=\mathbb E_t\lVert x_t-2x_{t-1}+x_{t-2}\rVert
+\]</div>
 <p>Visual metrics include FID/FVD-like distribution distances, perceptual similarity, identity cosine similarity, and user studies. FVD measures video distribution similarity using deep video features, but it can be insensitive to exact lip content. Identity metrics can fail when face recognition is robust to expression changes. A good report shows qualitative grids plus aligned plots of audio, landmarks, and rendered frames.</p>
 <p>Diversity matters when the condition is ambiguous. For the same audio, lip motion is relatively constrained but head pose, blinks, brow motion, and emotional expression vary. For text-to-motion, diversity is essential. A deterministic model may score well on reconstruction but feel dead. Generative evaluation should sample multiple outputs and measure both condition adherence and variation.</p>
 <p>Control is often under-evaluated. Product systems need sliders: exaggeration, head motion strength, blink rate, emotion, stabilization, crop, latency. A model that exposes motion coefficients or landmarks is easier to control than a black-box video diffusion model. The best evaluation asks not only “is it good?” but “can I fix it when it is wrong?”.</p>
@@ -387,6 +492,11 @@ Loss: L1 position + velocity + acceleration + mouth-weighted loss
 Mouth-weighted loss:
     L = sum_t sum_i w_i |x_hat_{t,i} - x_{t,i}|
 where w_i is larger for lips and jaw landmarks.</code></pre>
+<div class="math-display"><div class="math-note">Rendered Audio2MotionNet baseline</div>
+\[
+L=\sum_t\sum_i w_i\lvert \hat x_{t,i}-x_{t,i}\rvert,
+\qquad w_i\text{ larger for lips and jaw landmarks.}
+\]</div>
 <p>Use teacher forcing only if the model is autoregressive. For non-autoregressive prediction, feed the whole audio sequence and predict all motion frames. Non-autoregressive is easier for offline generation and avoids exposure bias. Autoregressive is useful for streaming but must be trained with robustness to its own previous predictions.</p>
 <p>Batching variable-length videos requires masks. Do not let padded frames contribute to loss. Normalize features with statistics computed on the training set only. Save these statistics with the checkpoint. A common mistake is normalizing each clip independently, which removes meaningful amplitude differences such as expressive articulation.</p>
 <pre><code>Training loop skeleton:
@@ -480,6 +590,23 @@ VQ assignment:        nearest codebook vector e_k
 Diffusion forward:    x_t=sqrt(alpha_bar_t)x_0+sqrt(1-alpha_bar_t)eps
 Diffusion loss:       ||eps - eps_theta(x_t,t,c)||^2
 CFG:                  eps_u + s(eps_c-eps_u)</code></pre>
+<div class="math-display"><div class="math-note">Rendered equation glossary</div>
+\[
+\begin{gathered}
+x_{1:T}=(x_1,\ldots,x_T),\qquad p(x_{1:T}\mid c),\qquad
+p(x_{1:T}\mid c)=\prod_t p(x_t\mid x_{&lt;t},c)\\
+v_t=x_t-x_{t-1},\qquad a_t=x_t-2x_{t-1}+x_{t-2}\\
+\lVert x-y\rVert_1=\sum_i |x_i-y_i|,
+\qquad \lVert x-y\rVert_2^2=\sum_i(x_i-y_i)^2\\
+\operatorname{Attention}(Q,K,V)=\operatorname{softmax}(QK^\top/\sqrt d)V\\
+L_{\mathrm{InfoNCE}}=-\log\frac{\exp(\operatorname{sim}_{\mathrm{pos}}/\tau)}{\sum_j\exp(\operatorname{sim}_j/\tau)}\\
+S=\bar S+B_{\mathrm{id}}\alpha+B_{\mathrm{exp}}\delta,
+\qquad u=f_xX/Z+c_x,\quad v=f_yY/Z+c_y\\
+\mathcal L_{\mathrm{VAE}}=\mathcal L_{\mathrm{recon}}+D_{\mathrm{KL}}(q(z\mid x,c)\Vert p(z\mid c))\\
+x_t=\sqrt{\bar\alpha_t}x_0+\sqrt{1-\bar\alpha_t}\epsilon,
+\qquad L_{\mathrm{diff}}=\lVert\epsilon-\epsilon_\theta(x_t,t,c)\rVert^2
+\end{gathered}
+\]</div>
 
 </section>
 <section class="chapter"><h2 id="bib">Bibliography and source audit</h2>
@@ -504,4 +631,4 @@ CFG:                  eps_u + s(eps_c-eps_u)</code></pre>
 <li><strong>LivePortrait.</strong> LivePortrait: Efficient Portrait Animation with Stitching and Retargeting Control. arXiv:2407.03168. PDF read locally from <code>https://arxiv.org/pdf/2407.03168</code>. Extracted text characters: 62550.</li></ol>
 <p>Additional general background used conceptually: 3D morphable models, transformer attention, VAEs, VQ-VAEs, diffusion probabilistic models, optical flow, perceptual losses, and contrastive learning. These are standard foundations; the paper list above anchors the motion-generation discussion.</p>
 
-</section><div class="footer">End of book. This file is intentionally self-contained: embedded CSS, inline SVG, no external scripts, fonts, images, or stylesheets.</div></article></main></body></html>
+</section><div class="footer">End of book. This file is intentionally self-contained: embedded CSS plus KaTeX for rendered equations, inline SVG, and no external images.</div></article></main></body></html>
